@@ -1,0 +1,49 @@
+[gd_scene load_steps=7 format=3 uid="uid://qxfdoh3xp2f0"]
+
+[ext_resource type="Script" uid="uid://c0qvfhww4p40j" path="res://game.gd" id="1_5sgw5"]
+[ext_resource type="Texture2D" uid="uid://bq6di2pm1w7v7" path="res://sprites/tent.png" id="2_uoj4x"]
+[ext_resource type="Script" uid="uid://dv3u4mh5ebypf" path="res://tent.gd" id="3_5sgw5"]
+[ext_resource type="Texture2D" uid="uid://dh2ywqj30uwxt" path="res://sprites/raindrop.png" id="4_uoj4x"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_h40w2"]
+particle_flag_align_y = true
+particle_flag_disable_z = true
+emission_shape_offset = Vector3(0, -540, 0)
+emission_shape = 3
+emission_box_extents = Vector3(1248, 1, 1)
+direction = Vector3(0.2, 1, 0)
+spread = 10.0
+initial_velocity_min = 855.96
+initial_velocity_max = 969.54
+gravity = Vector3(0, 98, 0)
+collision_mode = 1
+collision_friction = 0.15
+collision_bounce = 0.0
+sub_emitter_mode = 3
+sub_emitter_amount_at_collision = 10
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_uoj4x"]
+polygon = PackedVector2Array(528, 884, 565, 864, 569, 432, 686, 393, 804, 332, 962, 206, 1126, 329, 1249, 393, 1357, 429, 1347, 654, 1351, 865, 1389, 883)
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_5sgw5")
+
+[node name="rain" type="GPUParticles2D" parent="."]
+position = Vector2(960, 540)
+amount = 200
+texture = ExtResource("4_uoj4x")
+lifetime = 1.06
+preprocess = 1.0
+process_material = SubResource("ParticleProcessMaterial_h40w2")
+
+[node name="tent" type="Node2D" parent="."]
+position = Vector2(960, 540)
+script = ExtResource("3_5sgw5")
+
+[node name="tent_collider" type="LightOccluder2D" parent="tent"]
+position = Vector2(-960, -540)
+occluder = SubResource("OccluderPolygon2D_uoj4x")
+
+[node name="tent_sprite" type="Sprite2D" parent="tent"]
+scale = Vector2(0.895, 0.895)
+texture = ExtResource("2_uoj4x")
