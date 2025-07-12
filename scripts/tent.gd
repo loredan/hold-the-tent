@@ -1,15 +1,19 @@
+class_name Tent
 extends Node2D
 
 @export_range(-1, 1) var pivot_y = 0.0
 @export_range(0, 90, 1.0, "radians_as_degrees", "degrees") var max_lean = PI / 8
 @export var wind_effect = 1.0
+@export var rope_effect = 1.1
 
 @export var wind_force = 0.1
 
 var current_lean = 0.0
+var left_pulling = false
+var right_pulling = false
 
 func _process(delta: float):
-	lean(wind_force * wind_effect * delta);
+	lean((wind_force * wind_effect + (rope_effect if right_pulling else 0) - (rope_effect if left_pulling else 0)) * delta);
 
 func lean(amount: float):
 	current_lean = clampf(current_lean + amount, -max_lean, max_lean)

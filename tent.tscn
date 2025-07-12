@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://qxfdoh3xp2f0"]
+[gd_scene load_steps=14 format=3 uid="uid://qxfdoh3xp2f0"]
 
 [ext_resource type="Script" uid="uid://c0qvfhww4p40j" path="res://scripts/game.gd" id="1_5sgw5"]
 [ext_resource type="Texture2D" uid="uid://c00gg4qbh0bo1" path="res://sprites/bg_forest.jpg" id="2_8bbcw"]
@@ -9,11 +9,12 @@
 [ext_resource type="Script" uid="uid://dr333ycnr3vwa" path="res://scripts/rope.gd" id="5_5sgw5"]
 [ext_resource type="Script" uid="uid://b4ml5l6xpxq7b" path="res://scripts/game_states/game_state_machine.gd" id="8_fn83v"]
 [ext_resource type="Script" uid="uid://bbrf5105pbnee" path="res://scripts/game_states/state_playing.gd" id="9_422wk"]
+[ext_resource type="Script" uid="uid://bekkpoexk67ci" path="res://controls.gd" id="10_422wk"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_h40w2"]
 particle_flag_align_y = true
 particle_flag_disable_z = true
-emission_shape_offset = Vector3(0, -540, 0)
+emission_shape_offset = Vector3(0, -600, 0)
 emission_shape = 3
 emission_box_extents = Vector3(2840, 0, 0)
 direction = Vector3(1.5, 1, 0)
@@ -60,7 +61,8 @@ width = 20.0
 texture = ExtResource("3_uxnxr")
 texture_mode = 1
 script = ExtResource("5_5sgw5")
-tent_atttachment_point = NodePath("../../tent/tent_sprite/left_rope_attachment_point")
+tent_atttachment_point = NodePath("../../Tent/tent_sprite/left_rope_attachment_point")
+pull_ramp_duration = 0.1
 
 [node name="right_rope" type="Line2D" parent="ropes" node_paths=PackedStringArray("tent_atttachment_point")]
 modulate = Color(0.581033, 0.581033, 0.581033, 1)
@@ -70,28 +72,32 @@ width = 20.0
 texture = ExtResource("3_uxnxr")
 texture_mode = 1
 script = ExtResource("5_5sgw5")
-tent_atttachment_point = NodePath("../../tent/tent_sprite/right_rope_attachment_point")
+tent_atttachment_point = NodePath("../../Tent/tent_sprite/right_rope_attachment_point")
+pull_ramp_duration = 0.1
 
-[node name="tent" type="Node2D" parent="."]
+[node name="Tent" type="Node2D" parent="."]
 position = Vector2(960, 591.297)
 script = ExtResource("3_5sgw5")
 pivot_y = -0.814
 max_lean = 0.261799
+wind_effect = 0.2
+rope_effect = 0.19
 wind_force = 0.0
+metadata/_custom_type_script = "uid://dv3u4mh5ebypf"
 
-[node name="tent_sprite" type="Sprite2D" parent="tent"]
+[node name="tent_sprite" type="Sprite2D" parent="Tent"]
 modulate = Color(0.290196, 0.290196, 0.290196, 1)
 scale = Vector2(1.17992, 1.17992)
 texture = SubResource("CanvasTexture_8bbcw")
 
-[node name="tent_collider" type="LightOccluder2D" parent="tent/tent_sprite"]
+[node name="tent_collider" type="LightOccluder2D" parent="Tent/tent_sprite"]
 scale = Vector2(1.11732, 1.11732)
 occluder = SubResource("OccluderPolygon2D_uoj4x")
 
-[node name="left_rope_attachment_point" type="Node2D" parent="tent/tent_sprite"]
+[node name="left_rope_attachment_point" type="Node2D" parent="Tent/tent_sprite"]
 position = Vector2(-433.52, -120.67)
 
-[node name="right_rope_attachment_point" type="Node2D" parent="tent/tent_sprite"]
+[node name="right_rope_attachment_point" type="Node2D" parent="Tent/tent_sprite"]
 position = Vector2(426.816, -120.67)
 
 [node name="GameStateMachine" type="Node" parent="."]
@@ -108,3 +114,7 @@ script = ExtResource("9_422wk")
 [node name="VictoryState" type="Node" parent="GameStateMachine/States"]
 
 [node name="DefeatState" type="Node" parent="GameStateMachine/States"]
+
+[node name="Controls" type="Node" parent="."]
+script = ExtResource("10_422wk")
+metadata/_custom_type_script = "uid://bekkpoexk67ci"

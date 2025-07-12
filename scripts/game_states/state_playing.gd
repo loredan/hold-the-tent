@@ -8,17 +8,34 @@ extends State
 var current_wind = 0.0
 var wind_tween: Tween
 
-var game_started = false
+var wind_change_timer_running = false
+
+@onready var controls: Controls = owner.find_child("Controls")
+@onready var tent: Tent = owner.find_child("Tent")
+
+@onready var left_rope: Rope = owner.find_child("left_rope")
+@onready var right_rope: Rope = owner.find_child("right_rope")
 
 func enter() -> void:
-	game_started = true
-	wind_change_timer()
+	_wind_change_timer()
+	
+	controls.left_pull.connect(_on_left_pull)
+	controls.left_let_go.connect(_on_left_let_go)
+	controls.right_pull.connect(_on_right_pull)
+	controls.right_let_go.connect(_on_right_let_go)
 
 func exit() -> void:
-	game_started = false
+	wind_change_timer_running = false
+	
+	controls.left_pull.disconnect(_on_left_pull)
+	controls.left_let_go.disconnect(_on_left_let_go)
+	controls.right_pull.disconnect(_on_right_pull)
+	controls.right_let_go.disconnect(_on_right_let_go)
 
-func wind_change_timer():
-	while game_started:
+func _wind_change_timer():
+	wind_change_timer_running = true
+	
+	while wind_change_timer_running:
 		if wind_tween:
 			wind_tween.kill()
 		wind_tween = create_tween()
@@ -29,3 +46,19 @@ func wind_change_timer():
 			randf_range(min_wind_ramp_time, max_wind_ramp_time)
 		)
 		await get_tree().create_timer(randf_range(min_wind_change_time, max_wind_change_time)).timeout
+
+func _on_left_pull():
+	tent.left_pulling = true
+	left_rope.pull()
+
+func _on_left_let_go():
+	tent.left_pulling = false
+	left_rope.let_go()
+
+func _on_right_pull():
+	tent.right_pulling = true
+	right_rope.pull()
+
+func _on_right_let_go():
+	tent.right_pulling = false
+	right_rope.let_go()
