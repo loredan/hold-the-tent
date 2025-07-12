@@ -24,7 +24,6 @@ func _process(delta: float) -> void:
 	pass
 
 func apply_wind(wind: float):
-	print(wind)
 	$rain.process_material.direction = Vector3.UP.rotated(Vector3.FORWARD, max_rain_angle * wind)
 	$tent.wind_force = wind
 
@@ -37,7 +36,6 @@ func stop():
 
 func wind_change_timer():
 	while game_started:
-		print("timer_loop")
 		if wind_tween:
 			wind_tween.kill()
 		wind_tween = create_tween()

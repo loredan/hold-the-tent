@@ -1,9 +1,10 @@
-[gd_scene load_steps=7 format=3 uid="uid://qxfdoh3xp2f0"]
+[gd_scene load_steps=8 format=3 uid="uid://qxfdoh3xp2f0"]
 
-[ext_resource type="Script" uid="uid://c0qvfhww4p40j" path="res://game.gd" id="1_5sgw5"]
+[ext_resource type="Script" uid="uid://c0qvfhww4p40j" path="res://scripts/game.gd" id="1_5sgw5"]
 [ext_resource type="Texture2D" uid="uid://bq6di2pm1w7v7" path="res://sprites/tent.png" id="2_uoj4x"]
-[ext_resource type="Script" uid="uid://dv3u4mh5ebypf" path="res://tent.gd" id="3_5sgw5"]
+[ext_resource type="Script" uid="uid://dv3u4mh5ebypf" path="res://scripts/tent.gd" id="3_5sgw5"]
 [ext_resource type="Texture2D" uid="uid://dh2ywqj30uwxt" path="res://sprites/raindrop.png" id="4_uoj4x"]
+[ext_resource type="Script" uid="uid://dr333ycnr3vwa" path="res://scripts/rope.gd" id="5_5sgw5"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_h40w2"]
 particle_flag_align_y = true
@@ -36,15 +37,34 @@ texture = ExtResource("4_uoj4x")
 preprocess = 1.0
 process_material = SubResource("ParticleProcessMaterial_h40w2")
 
+[node name="ropes" type="Node2D" parent="."]
+
+[node name="left_rope" type="Line2D" parent="ropes" node_paths=PackedStringArray("tent_atttachment_point")]
+position = Vector2(-392, 876)
+script = ExtResource("5_5sgw5")
+tent_atttachment_point = NodePath("../../tent/tent_sprite/left_rope_attachment_point")
+
+[node name="right_rope" type="Line2D" parent="ropes" node_paths=PackedStringArray("tent_atttachment_point")]
+position = Vector2(2178, 886)
+script = ExtResource("5_5sgw5")
+tent_atttachment_point = NodePath("../../tent/tent_sprite/right_rope_attachment_point")
+
 [node name="tent" type="Node2D" parent="."]
 position = Vector2(960, 540)
 script = ExtResource("3_5sgw5")
 resistance = 20.0
 wind_force = 0.0
 
-[node name="tent_collider" type="LightOccluder2D" parent="tent"]
-occluder = SubResource("OccluderPolygon2D_uoj4x")
-
 [node name="tent_sprite" type="Sprite2D" parent="tent"]
 scale = Vector2(0.895, 0.895)
 texture = ExtResource("2_uoj4x")
+
+[node name="tent_collider" type="LightOccluder2D" parent="tent/tent_sprite"]
+scale = Vector2(1.11732, 1.11732)
+occluder = SubResource("OccluderPolygon2D_uoj4x")
+
+[node name="left_rope_attachment_point" type="Node2D" parent="tent/tent_sprite"]
+position = Vector2(-433.52, -120.67)
+
+[node name="right_rope_attachment_point" type="Node2D" parent="tent/tent_sprite"]
+position = Vector2(426.816, -120.67)
