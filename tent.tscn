@@ -76,7 +76,7 @@ tent_atttachment_point = NodePath("../../tent/tent_sprite/right_rope_attachment_
 position = Vector2(960, 591.297)
 script = ExtResource("3_5sgw5")
 pivot_y = -0.814
-resistance = 20.0
+max_lean = 0.261799
 wind_force = 0.0
 
 [node name="tent_sprite" type="Sprite2D" parent="tent"]
