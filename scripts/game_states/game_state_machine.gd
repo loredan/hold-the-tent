@@ -12,7 +12,7 @@ var current_state: State
 }
 
 func _ready() -> void:
-	change_state(PLAYING)
+	change_state(INIT)
 
 func _process(delta: float) -> void:
 	if current_state:

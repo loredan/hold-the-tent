@@ -1,14 +1,20 @@
 extends State
 
+@export_group("Wind")
 @export_range(1, 20, 0.5, "suffix:с") var min_wind_change_time = 2.0
 @export_range(1, 20, 0.5, "suffix:с") var max_wind_change_time = 10.0
 @export_range(1, 20, 0.5, "suffix:c") var min_wind_ramp_time = 1.0
 @export_range(1, 20, 0.5, "suffix:c") var max_wind_ramp_time = 5.0
 
+@export_group("")
+@export var game_time = 30
+
 var current_wind = 0.0
 var wind_tween: Tween
 
 var wind_change_timer_running = false
+
+var game_timer: SceneTreeTimer
 
 @onready var state_machine: GameStateMachine = owner.find_child("GameStateMachine")
 
@@ -18,10 +24,17 @@ var wind_change_timer_running = false
 @onready var left_rope: Rope = owner.find_child("left_rope")
 @onready var right_rope: Rope = owner.find_child("right_rope")
 
+@onready var progressBar: GameProgressBar = owner.find_child("ProgressBar")
+
 func enter() -> void:
 	tent.is_playing = true
 	
 	_wind_change_timer()
+	
+	game_timer = get_tree().create_timer(game_time)
+	game_timer.timeout.connect(_on_game_timer_finished)
+	progressBar.update_progress(0)
+	progressBar.visible = true
 	
 	controls.left_pull.connect(_on_left_pull)
 	controls.left_let_go.connect(_on_left_let_go)
@@ -29,6 +42,7 @@ func enter() -> void:
 	controls.right_let_go.connect(_on_right_let_go)
 	
 func update(delta: float):
+	progressBar.update_progress((game_time - game_timer.time_left) / game_time)
 	if (abs(tent.current_lean) == tent.max_lean):
 		state_machine.change_state(state_machine.DEFEAT)
 
@@ -36,6 +50,9 @@ func exit() -> void:
 	tent.is_playing = false
 	
 	wind_change_timer_running = false
+	
+	game_timer.timeout.disconnect(_on_game_timer_finished)
+	progressBar.visible = false
 	
 	controls.left_pull.disconnect(_on_left_pull)
 	controls.left_let_go.disconnect(_on_left_let_go)
@@ -72,3 +89,6 @@ func _on_right_pull():
 func _on_right_let_go():
 	tent.right_pulling = false
 	right_rope.let_go()
+
+func _on_game_timer_finished():
+	state_machine.change_state(state_machine.VICTORY)

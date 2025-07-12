@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://qxfdoh3xp2f0"]
+[gd_scene load_steps=22 format=3 uid="uid://qxfdoh3xp2f0"]
 
 [ext_resource type="Script" uid="uid://c0qvfhww4p40j" path="res://scripts/game.gd" id="1_5sgw5"]
 [ext_resource type="Texture2D" uid="uid://c00gg4qbh0bo1" path="res://sprites/bg_forest.jpg" id="2_8bbcw"]
@@ -9,8 +9,13 @@
 [ext_resource type="Script" uid="uid://dr333ycnr3vwa" path="res://scripts/rope.gd" id="5_5sgw5"]
 [ext_resource type="Script" uid="uid://b4ml5l6xpxq7b" path="res://scripts/game_states/game_state_machine.gd" id="8_fn83v"]
 [ext_resource type="Script" uid="uid://bbrf5105pbnee" path="res://scripts/game_states/state_playing.gd" id="9_422wk"]
+[ext_resource type="Script" uid="uid://bwta24ycpjt37" path="res://scripts/game_states/state_init.gd" id="9_vhsyh"]
 [ext_resource type="Script" uid="uid://bekkpoexk67ci" path="res://controls.gd" id="10_422wk"]
-[ext_resource type="Script" uid="uid://cujb2n7xjrldc" path="res://state_defeat.gd" id="10_aymq3"]
+[ext_resource type="Script" uid="uid://cujb2n7xjrldc" path="res://scripts/game_states/state_defeat.gd" id="10_aymq3"]
+[ext_resource type="Script" uid="uid://0qtvlklgdfcn" path="res://scripts/progress_bar.gd" id="12_s7xkd"]
+[ext_resource type="Texture2D" uid="uid://b0yv6hdirv1je" path="res://sprites/A-Key.png" id="13_h63pv"]
+[ext_resource type="Script" uid="uid://kfoxyskkdxkl" path="res://atlas_animated_button.gd" id="14_vhsyh"]
+[ext_resource type="Texture2D" uid="uid://mf67wifm51cu" path="res://sprites/L-Key.png" id="15_2bl5v"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_h40w2"]
 particle_flag_align_y = true
@@ -34,6 +39,14 @@ diffuse_texture = ExtResource("2_uoj4x")
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_uoj4x"]
 polygon = PackedVector2Array(-427, 343, -391, 321, -391, -110, -283, -141, -144, -216, 3, -333, 155, -218, 271, -154, 395, -112, 389, 123, 395, 321, 427, 340)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ahrrn"]
+atlas = ExtResource("13_h63pv")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q8rfr"]
+atlas = ExtResource("15_2bl5v")
+region = Rect2(0, 0, 32, 32)
 
 [node name="Game" type="Node2D"]
 script = ExtResource("1_5sgw5")
@@ -108,6 +121,7 @@ metadata/_custom_type_script = "uid://b4ml5l6xpxq7b"
 [node name="States" type="Node" parent="GameStateMachine"]
 
 [node name="InitState" type="Node" parent="GameStateMachine/States"]
+script = ExtResource("9_vhsyh")
 
 [node name="PlayingState" type="Node" parent="GameStateMachine/States"]
 script = ExtResource("9_422wk")
@@ -120,3 +134,59 @@ script = ExtResource("10_aymq3")
 [node name="Controls" type="Node" parent="."]
 script = ExtResource("10_422wk")
 metadata/_custom_type_script = "uid://bekkpoexk67ci"
+
+[node name="UI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="ProgressBar" type="Control" parent="UI"]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("12_s7xkd")
+
+[node name="Background" type="ColorRect" parent="UI/ProgressBar"]
+layout_mode = 1
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 1900.0
+offset_bottom = 40.0
+
+[node name="Fill" type="ColorRect" parent="UI/ProgressBar"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 20.0
+offset_bottom = 40.0
+color = Color(0.99666, 0.503989, 0.253438, 1)
+
+[node name="KeyboardPrompt" type="Control" parent="UI"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="APrompt" type="TextureRect" parent="UI/KeyboardPrompt"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 100.0
+offset_top = 320.0
+offset_right = 300.0
+offset_bottom = 520.0
+texture = SubResource("AtlasTexture_ahrrn")
+script = ExtResource("14_vhsyh")
+
+[node name="LPrompt" type="TextureRect" parent="UI/KeyboardPrompt"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 1620.0
+offset_top = 320.0
+offset_right = 1820.0
+offset_bottom = 520.0
+texture = SubResource("AtlasTexture_q8rfr")
+script = ExtResource("14_vhsyh")
+
+[connection signal="left_let_go" from="Controls" to="UI/KeyboardPrompt/APrompt" method="_on_released"]
+[connection signal="left_pull" from="Controls" to="UI/KeyboardPrompt/APrompt" method="_on_pressed"]
+[connection signal="right_let_go" from="Controls" to="UI/KeyboardPrompt/LPrompt" method="_on_released"]
+[connection signal="right_pull" from="Controls" to="UI/KeyboardPrompt/LPrompt" method="_on_pressed"]
