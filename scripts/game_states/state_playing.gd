@@ -10,6 +10,8 @@ var wind_tween: Tween
 
 var wind_change_timer_running = false
 
+@onready var state_machine: GameStateMachine = owner.find_child("GameStateMachine")
+
 @onready var controls: Controls = owner.find_child("Controls")
 @onready var tent: Tent = owner.find_child("Tent")
 
@@ -17,14 +19,22 @@ var wind_change_timer_running = false
 @onready var right_rope: Rope = owner.find_child("right_rope")
 
 func enter() -> void:
+	tent.is_playing = true
+	
 	_wind_change_timer()
 	
 	controls.left_pull.connect(_on_left_pull)
 	controls.left_let_go.connect(_on_left_let_go)
 	controls.right_pull.connect(_on_right_pull)
 	controls.right_let_go.connect(_on_right_let_go)
+	
+func update(delta: float):
+	if (abs(tent.current_lean) == tent.max_lean):
+		state_machine.change_state(state_machine.DEFEAT)
 
 func exit() -> void:
+	tent.is_playing = false
+	
 	wind_change_timer_running = false
 	
 	controls.left_pull.disconnect(_on_left_pull)

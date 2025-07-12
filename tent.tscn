@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://qxfdoh3xp2f0"]
+[gd_scene load_steps=15 format=3 uid="uid://qxfdoh3xp2f0"]
 
 [ext_resource type="Script" uid="uid://c0qvfhww4p40j" path="res://scripts/game.gd" id="1_5sgw5"]
 [ext_resource type="Texture2D" uid="uid://c00gg4qbh0bo1" path="res://sprites/bg_forest.jpg" id="2_8bbcw"]
@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://b4ml5l6xpxq7b" path="res://scripts/game_states/game_state_machine.gd" id="8_fn83v"]
 [ext_resource type="Script" uid="uid://bbrf5105pbnee" path="res://scripts/game_states/state_playing.gd" id="9_422wk"]
 [ext_resource type="Script" uid="uid://bekkpoexk67ci" path="res://controls.gd" id="10_422wk"]
+[ext_resource type="Script" uid="uid://cujb2n7xjrldc" path="res://state_defeat.gd" id="10_aymq3"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_h40w2"]
 particle_flag_align_y = true
@@ -55,7 +56,7 @@ position = Vector2(-4, 194)
 [node name="left_rope" type="Line2D" parent="ropes" node_paths=PackedStringArray("tent_atttachment_point")]
 modulate = Color(0.544974, 0.544974, 0.544974, 1)
 texture_repeat = 2
-position = Vector2(-392, 876)
+position = Vector2(-6, 820)
 points = PackedVector2Array(1, -5, 213, -93, 539, -217, 770, -328, 946, -433)
 width = 20.0
 texture = ExtResource("3_uxnxr")
@@ -67,7 +68,7 @@ pull_ramp_duration = 0.1
 [node name="right_rope" type="Line2D" parent="ropes" node_paths=PackedStringArray("tent_atttachment_point")]
 modulate = Color(0.581033, 0.581033, 0.581033, 1)
 texture_repeat = 2
-position = Vector2(2178, 886)
+position = Vector2(1952, 841)
 width = 20.0
 texture = ExtResource("3_uxnxr")
 texture_mode = 1
@@ -82,7 +83,7 @@ pivot_y = -0.814
 max_lean = 0.261799
 wind_effect = 0.2
 rope_effect = 0.19
-wind_force = 0.0
+collapse_duration = 0.3
 metadata/_custom_type_script = "uid://dv3u4mh5ebypf"
 
 [node name="tent_sprite" type="Sprite2D" parent="Tent"]
@@ -114,6 +115,7 @@ script = ExtResource("9_422wk")
 [node name="VictoryState" type="Node" parent="GameStateMachine/States"]
 
 [node name="DefeatState" type="Node" parent="GameStateMachine/States"]
+script = ExtResource("10_aymq3")
 
 [node name="Controls" type="Node" parent="."]
 script = ExtResource("10_422wk")

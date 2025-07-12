@@ -6,24 +6,48 @@ extends Node2D
 @export var wind_effect = 1.0
 @export var rope_effect = 1.1
 
-@export var wind_force = 0.1
+@export var collapse_duration = 0.2
+@export var collapsed_scale_y = 0.1
+
+var is_playing = false
+
+var wind_force = 0.1
 
 var current_lean = 0.0
 var left_pulling = false
 var right_pulling = false
 
-func _process(delta: float):
-	lean((wind_force * wind_effect + (rope_effect if right_pulling else 0) - (rope_effect if left_pulling else 0)) * delta);
+@onready var initial_scale = $tent_sprite.scale
+@onready var initial_position = $tent_sprite.position
 
-func lean(amount: float):
-	current_lean = clampf(current_lean + amount, -max_lean, max_lean)
-	var new_sprite_transform = Transform2D(
-		$tent_sprite.rotation, 
-		$tent_sprite.scale, 
-		current_lean, 
-		Vector2(
-			sin(current_lean) * $tent_sprite.texture.get_height() * $tent_sprite.scale.y * (-pivot_y/2),
-			(1 - cos(current_lean)) * $tent_sprite.texture.get_height() * $tent_sprite.scale.y * (-pivot_y/2)
-		)
+func _process(delta: float):
+	if (is_playing):
+		var amount = (wind_force * wind_effect + (rope_effect if right_pulling else 0) - (rope_effect if left_pulling else 0)) * delta
+		current_lean = clampf(current_lean + amount, -max_lean, max_lean)
+		lean();
+
+func lean():
+	$tent_sprite.skew = current_lean
+	$tent_sprite.position = Vector2(
+		sin(current_lean) * $tent_sprite.texture.get_height() * $tent_sprite.scale.y * (-pivot_y/2),
+		(1 - cos(current_lean)) * $tent_sprite.texture.get_height() * $tent_sprite.scale.y * (-pivot_y/2)
 	)
-	$tent_sprite.transform = new_sprite_transform
+
+func collapse():
+	var collapse_tween = get_tree().create_tween()
+	collapse_tween.tween_property(
+		$tent_sprite,
+		"scale",
+		Vector2($tent_sprite.scale.x, collapsed_scale_y),
+		collapse_duration
+	).set_ease(Tween.EASE_IN)
+	collapse_tween.parallel().tween_property(
+		$tent_sprite,
+		"position",
+		Vector2($tent_sprite.position.x, -pivot_y * $tent_sprite.texture.get_height() / 2 * (1 - collapsed_scale_y)),
+		collapse_duration
+	).set_ease(Tween.EASE_IN)
+
+func reset():
+	current_lean = 0
+	$tent_sprite.scale = initial_scale
