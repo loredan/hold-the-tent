@@ -12,6 +12,17 @@ func _process(delta: float):
 
 func lean(amount: float):
 	current_lean = clampf(current_lean + amount, -max_lean, max_lean)
-	var leaned_transform = Transform2D(0.0, Vector2.ZERO, current_lean, Vector2(current_lean * $tent_sprite.texture.get_height() * (pivot_y/2)*0, 0))
-	$tent_collider.transform.position
-	$tent_sprite.transform = leaned_transform
+	var new_collider_transform = Transform2D(
+		$tent_collider.rotation, 
+		$tent_collider.scale, 
+		current_lean, 
+		Vector2(current_lean * $tent_sprite.texture.get_height() * (pivot_y/2)*0, 0)
+	)
+	var new_sprite_transform = Transform2D(
+		$tent_sprite.rotation, 
+		$tent_sprite.scale, 
+		current_lean, 
+		Vector2(current_lean * $tent_sprite.texture.get_height() * (pivot_y/2)*0, 0)
+	)
+	$tent_collider.transform = new_collider_transform
+	$tent_sprite.transform = new_sprite_transform

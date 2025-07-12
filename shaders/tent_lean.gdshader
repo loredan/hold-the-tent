@@ -7,7 +7,7 @@ void vertex() {
 	float height = abs(VERTEX.y * 2.0);
 	VERTEX.x += (VERTEX.y - height / 2.0 * pivot_y) * sin(-lean_amount * 1.57079632679);
 	VERTEX.y -= (VERTEX.y - height / 2.0 * pivot_y) * (1.0 - cos(-lean_amount * 1.57079632679));
-	
+
 }
 
 void fragment() {

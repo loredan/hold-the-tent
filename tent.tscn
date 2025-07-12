@@ -10,11 +10,11 @@ particle_flag_align_y = true
 particle_flag_disable_z = true
 emission_shape_offset = Vector3(0, -540, 0)
 emission_shape = 3
-emission_box_extents = Vector3(1248, 1, 1)
-direction = Vector3(0.2, 1, 0)
+emission_box_extents = Vector3(2840, 0, 0)
+direction = Vector3(1.5, 1, 0)
 spread = 10.0
-initial_velocity_min = 855.96
-initial_velocity_max = 969.54
+initial_velocity_min = 1800.0
+initial_velocity_max = 2000.0
 gravity = Vector3(0, 98, 0)
 collision_mode = 1
 collision_friction = 0.15
@@ -23,25 +23,26 @@ sub_emitter_mode = 3
 sub_emitter_amount_at_collision = 10
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_uoj4x"]
-polygon = PackedVector2Array(528, 884, 565, 864, 569, 432, 686, 393, 804, 332, 962, 206, 1126, 329, 1249, 393, 1357, 429, 1347, 654, 1351, 865, 1389, 883)
+polygon = PackedVector2Array(-427, 343, -391, 321, -391, -110, -283, -141, -144, -216, 3, -333, 155, -218, 271, -154, 395, -112, 389, 123, 395, 321, 427, 340)
 
 [node name="Game" type="Node2D"]
 script = ExtResource("1_5sgw5")
+max_rain_angle = 0.872665
 
 [node name="rain" type="GPUParticles2D" parent="."]
 position = Vector2(960, 540)
 amount = 200
 texture = ExtResource("4_uoj4x")
-lifetime = 1.06
 preprocess = 1.0
 process_material = SubResource("ParticleProcessMaterial_h40w2")
 
 [node name="tent" type="Node2D" parent="."]
 position = Vector2(960, 540)
 script = ExtResource("3_5sgw5")
+resistance = 20.0
+wind_force = 0.0
 
 [node name="tent_collider" type="LightOccluder2D" parent="tent"]
-position = Vector2(-960, -540)
 occluder = SubResource("OccluderPolygon2D_uoj4x")
 
 [node name="tent_sprite" type="Sprite2D" parent="tent"]
