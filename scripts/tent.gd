@@ -22,7 +22,8 @@ func lean(amount: float):
 		$tent_sprite.rotation, 
 		$tent_sprite.scale, 
 		current_lean, 
-		Vector2(current_lean * $tent_sprite.texture.get_height() * (pivot_y/2)*0, 0)
+		Vector2(current_lean * $tent_sprite.texture.get_height() * $tent_sprite.scale.y * (-pivot_y/2), 0)
 	)
+	print()
 	#$tent_collider.transform = new_collider_transform
 	$tent_sprite.transform = new_sprite_transform

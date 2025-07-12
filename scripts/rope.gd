@@ -22,4 +22,3 @@ func update_rope():
 		var t = 1.0 / (segments + 1) * i
 		rope_points[i] = lerp(Vector2.ZERO, tent_atttachment_point.global_position - global_position, t) + Vector2.DOWN * sin(t * PI) * sag_amount
 	points = rope_points
-	print(rope_points)

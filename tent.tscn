@@ -1,8 +1,10 @@
-[gd_scene load_steps=8 format=3 uid="uid://qxfdoh3xp2f0"]
+[gd_scene load_steps=11 format=3 uid="uid://qxfdoh3xp2f0"]
 
 [ext_resource type="Script" uid="uid://c0qvfhww4p40j" path="res://scripts/game.gd" id="1_5sgw5"]
+[ext_resource type="Texture2D" uid="uid://c00gg4qbh0bo1" path="res://sprites/bg_forest.jpg" id="2_8bbcw"]
 [ext_resource type="Texture2D" uid="uid://bq6di2pm1w7v7" path="res://sprites/tent.png" id="2_uoj4x"]
 [ext_resource type="Script" uid="uid://dv3u4mh5ebypf" path="res://scripts/tent.gd" id="3_5sgw5"]
+[ext_resource type="Texture2D" uid="uid://byuqwvjfgcaq1" path="res://sprites/rope.png" id="3_uxnxr"]
 [ext_resource type="Texture2D" uid="uid://dh2ywqj30uwxt" path="res://sprites/raindrop.png" id="4_uoj4x"]
 [ext_resource type="Script" uid="uid://dr333ycnr3vwa" path="res://scripts/rope.gd" id="5_5sgw5"]
 
@@ -23,6 +25,9 @@ collision_bounce = 0.0
 sub_emitter_mode = 3
 sub_emitter_amount_at_collision = 10
 
+[sub_resource type="CanvasTexture" id="CanvasTexture_8bbcw"]
+diffuse_texture = ExtResource("2_uoj4x")
+
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_uoj4x"]
 polygon = PackedVector2Array(-427, 343, -391, 321, -391, -110, -283, -141, -144, -216, 3, -333, 155, -218, 271, -154, 395, -112, 389, 123, 395, 321, 427, 340)
 
@@ -30,34 +35,52 @@ polygon = PackedVector2Array(-427, 343, -391, 321, -391, -110, -283, -141, -144,
 script = ExtResource("1_5sgw5")
 max_rain_angle = 0.872665
 
+[node name="bg" type="Sprite2D" parent="."]
+position = Vector2(960, 540)
+texture = ExtResource("2_8bbcw")
+
 [node name="rain" type="GPUParticles2D" parent="."]
 position = Vector2(960, 540)
-amount = 200
+amount = 500
 texture = ExtResource("4_uoj4x")
 preprocess = 1.0
 process_material = SubResource("ParticleProcessMaterial_h40w2")
 
 [node name="ropes" type="Node2D" parent="."]
+position = Vector2(-4, 194)
 
 [node name="left_rope" type="Line2D" parent="ropes" node_paths=PackedStringArray("tent_atttachment_point")]
+modulate = Color(0.544974, 0.544974, 0.544974, 1)
+texture_repeat = 2
 position = Vector2(-392, 876)
+points = PackedVector2Array(1, -5, 213, -93, 539, -217, 770, -328, 946, -433)
+width = 20.0
+texture = ExtResource("3_uxnxr")
+texture_mode = 1
 script = ExtResource("5_5sgw5")
 tent_atttachment_point = NodePath("../../tent/tent_sprite/left_rope_attachment_point")
 
 [node name="right_rope" type="Line2D" parent="ropes" node_paths=PackedStringArray("tent_atttachment_point")]
+modulate = Color(0.581033, 0.581033, 0.581033, 1)
+texture_repeat = 2
 position = Vector2(2178, 886)
+width = 20.0
+texture = ExtResource("3_uxnxr")
+texture_mode = 1
 script = ExtResource("5_5sgw5")
 tent_atttachment_point = NodePath("../../tent/tent_sprite/right_rope_attachment_point")
 
 [node name="tent" type="Node2D" parent="."]
-position = Vector2(960, 540)
+position = Vector2(960, 591.297)
 script = ExtResource("3_5sgw5")
+pivot_y = -0.814
 resistance = 20.0
 wind_force = 0.0
 
 [node name="tent_sprite" type="Sprite2D" parent="tent"]
-scale = Vector2(0.895, 0.895)
-texture = ExtResource("2_uoj4x")
+modulate = Color(0.290196, 0.290196, 0.290196, 1)
+scale = Vector2(1.17992, 1.17992)
+texture = SubResource("CanvasTexture_8bbcw")
 
 [node name="tent_collider" type="LightOccluder2D" parent="tent/tent_sprite"]
 scale = Vector2(1.11732, 1.11732)
