@@ -6,14 +6,20 @@ extends State
 
 @onready var controls: Controls = owner.find_child("Controls")
 
+@onready var rain: Rain = owner.find_child("rain")
+
 @onready var left_rope: Rope = owner.find_child("left_rope")
 @onready var right_rope: Rope = owner.find_child("right_rope")
 
-var left_ready = false
-var right_ready = false
+var left_ready: bool
+var right_ready: bool
 
 func enter():
 	keyboard_prompt.visible = true
+	left_ready = false
+	right_ready = false
+	
+	rain.start()
 	
 	controls.left_pull.connect(_on_left_pull)
 	controls.left_let_go.connect(_on_left_let_go)

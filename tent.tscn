@@ -1,10 +1,11 @@
-[gd_scene load_steps=22 format=3 uid="uid://qxfdoh3xp2f0"]
+[gd_scene load_steps=26 format=3 uid="uid://qxfdoh3xp2f0"]
 
 [ext_resource type="Script" uid="uid://c0qvfhww4p40j" path="res://scripts/game.gd" id="1_5sgw5"]
 [ext_resource type="Texture2D" uid="uid://c00gg4qbh0bo1" path="res://sprites/bg_forest.jpg" id="2_8bbcw"]
 [ext_resource type="Texture2D" uid="uid://bq6di2pm1w7v7" path="res://sprites/tent.png" id="2_uoj4x"]
 [ext_resource type="Script" uid="uid://dv3u4mh5ebypf" path="res://scripts/tent.gd" id="3_5sgw5"]
 [ext_resource type="Texture2D" uid="uid://byuqwvjfgcaq1" path="res://sprites/rope.png" id="3_uxnxr"]
+[ext_resource type="Script" uid="uid://ck611rh18yxe4" path="res://scripts/rain.gd" id="4_ahrrn"]
 [ext_resource type="Texture2D" uid="uid://dh2ywqj30uwxt" path="res://sprites/raindrop.png" id="4_uoj4x"]
 [ext_resource type="Script" uid="uid://dr333ycnr3vwa" path="res://scripts/rope.gd" id="5_5sgw5"]
 [ext_resource type="Script" uid="uid://b4ml5l6xpxq7b" path="res://scripts/game_states/game_state_machine.gd" id="8_fn83v"]
@@ -12,6 +13,7 @@
 [ext_resource type="Script" uid="uid://bwta24ycpjt37" path="res://scripts/game_states/state_init.gd" id="9_vhsyh"]
 [ext_resource type="Script" uid="uid://bekkpoexk67ci" path="res://controls.gd" id="10_422wk"]
 [ext_resource type="Script" uid="uid://cujb2n7xjrldc" path="res://scripts/game_states/state_defeat.gd" id="10_aymq3"]
+[ext_resource type="Script" uid="uid://cpsi56tidiocl" path="res://scripts/game_states/state_victory.gd" id="11_2bl5v"]
 [ext_resource type="Script" uid="uid://0qtvlklgdfcn" path="res://scripts/progress_bar.gd" id="12_s7xkd"]
 [ext_resource type="Texture2D" uid="uid://b0yv6hdirv1je" path="res://sprites/A-Key.png" id="13_h63pv"]
 [ext_resource type="Script" uid="uid://kfoxyskkdxkl" path="res://atlas_animated_button.gd" id="14_vhsyh"]
@@ -48,6 +50,12 @@ region = Rect2(0, 0, 32, 32)
 atlas = ExtResource("15_2bl5v")
 region = Rect2(0, 0, 32, 32)
 
+[sub_resource type="LabelSettings" id="LabelSettings_ahrrn"]
+font_size = 64
+
+[sub_resource type="Theme" id="Theme_q8rfr"]
+default_font_size = 48
+
 [node name="Game" type="Node2D"]
 script = ExtResource("1_5sgw5")
 max_rain_angle = 0.872665
@@ -59,9 +67,10 @@ texture = ExtResource("2_8bbcw")
 [node name="rain" type="GPUParticles2D" parent="."]
 position = Vector2(960, 540)
 amount = 500
+amount_ratio = 0.0
 texture = ExtResource("4_uoj4x")
-preprocess = 1.0
 process_material = SubResource("ParticleProcessMaterial_h40w2")
+script = ExtResource("4_ahrrn")
 
 [node name="ropes" type="Node2D" parent="."]
 position = Vector2(-4, 194)
@@ -127,6 +136,7 @@ script = ExtResource("9_vhsyh")
 script = ExtResource("9_422wk")
 
 [node name="VictoryState" type="Node" parent="GameStateMachine/States"]
+script = ExtResource("11_2bl5v")
 
 [node name="DefeatState" type="Node" parent="GameStateMachine/States"]
 script = ExtResource("10_aymq3")
@@ -138,6 +148,8 @@ metadata/_custom_type_script = "uid://bekkpoexk67ci"
 [node name="UI" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
 
 [node name="ProgressBar" type="Control" parent="UI"]
 visible = false
@@ -162,6 +174,7 @@ offset_bottom = 40.0
 color = Color(0.99666, 0.503989, 0.253438, 1)
 
 [node name="KeyboardPrompt" type="Control" parent="UI"]
+visible = false
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -185,6 +198,106 @@ offset_right = 1820.0
 offset_bottom = 520.0
 texture = SubResource("AtlasTexture_q8rfr")
 script = ExtResource("14_vhsyh")
+
+[node name="VictoryDialog" type="Control" parent="UI"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -150.0
+offset_right = 250.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="UI/VictoryDialog"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0295066, 0.0295066, 0.0295066, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/VictoryDialog"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="UI/VictoryDialog/VBoxContainer"]
+layout_mode = 2
+text = "Победа"
+label_settings = SubResource("LabelSettings_ahrrn")
+horizontal_alignment = 1
+
+[node name="Control" type="Control" parent="UI/VictoryDialog/VBoxContainer"]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+
+[node name="Button" type="Button" parent="UI/VictoryDialog/VBoxContainer"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme = SubResource("Theme_q8rfr")
+text = "Заново"
+
+[node name="DefeatDialog" type="Control" parent="UI"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -150.0
+offset_right = 250.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="UI/DefeatDialog"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0295066, 0.0295066, 0.0295066, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/DefeatDialog"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="UI/DefeatDialog/VBoxContainer"]
+layout_mode = 2
+text = "Поражение"
+label_settings = SubResource("LabelSettings_ahrrn")
+horizontal_alignment = 1
+
+[node name="Control" type="Control" parent="UI/DefeatDialog/VBoxContainer"]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+
+[node name="Button" type="Button" parent="UI/DefeatDialog/VBoxContainer"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme = SubResource("Theme_q8rfr")
+text = "Заново"
 
 [connection signal="left_let_go" from="Controls" to="UI/KeyboardPrompt/APrompt" method="_on_released"]
 [connection signal="left_pull" from="Controls" to="UI/KeyboardPrompt/APrompt" method="_on_pressed"]

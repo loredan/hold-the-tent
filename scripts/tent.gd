@@ -24,9 +24,9 @@ func _process(delta: float):
 	if (is_playing):
 		var amount = (wind_force * wind_effect + (rope_effect if right_pulling else 0) - (rope_effect if left_pulling else 0)) * delta
 		current_lean = clampf(current_lean + amount, -max_lean, max_lean)
-		lean();
+		update_lean()
 
-func lean():
+func update_lean():
 	$tent_sprite.skew = current_lean
 	$tent_sprite.position = Vector2(
 		sin(current_lean) * $tent_sprite.texture.get_height() * $tent_sprite.scale.y * (-pivot_y/2),
@@ -48,6 +48,15 @@ func collapse():
 		collapse_duration
 	).set_ease(Tween.EASE_IN)
 
+func restore():
+	var restore_tween = get_tree().create_tween()
+	restore_tween.tween_method(_update_restore, current_lean, 0, 3).set_ease(Tween.EASE_IN_OUT)
+
+func _update_restore(angle: float):
+	current_lean = angle
+	update_lean()
+
 func reset():
 	current_lean = 0
+	update_lean()
 	$tent_sprite.scale = initial_scale
