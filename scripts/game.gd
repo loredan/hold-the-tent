@@ -17,32 +17,6 @@ var wind_tween: Tween
 
 var game_started = false
 
-func _ready() -> void:
-	start()
-
-func _process(delta: float) -> void:
-	pass
-
 func apply_wind(wind: float):
 	$rain.process_material.direction = Vector3.UP.rotated(Vector3.FORWARD, max_rain_angle * wind)
 	$tent.wind_force = wind
-
-func start():
-	game_started = true
-	wind_change_timer()
-
-func stop():
-	game_started = false
-
-func wind_change_timer():
-	while game_started:
-		if wind_tween:
-			wind_tween.kill()
-		wind_tween = create_tween()
-		wind_tween.tween_method(
-			apply_wind, 
-			current_wind, 
-			randf_range(-1, 1), 
-			randf_range(min_wind_ramp_time, max_wind_ramp_time)
-		)
-		await get_tree().create_timer(randf_range(min_wind_change_time, max_wind_change_time)).timeout

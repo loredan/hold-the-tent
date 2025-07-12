@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://qxfdoh3xp2f0"]
+[gd_scene load_steps=13 format=3 uid="uid://qxfdoh3xp2f0"]
 
 [ext_resource type="Script" uid="uid://c0qvfhww4p40j" path="res://scripts/game.gd" id="1_5sgw5"]
 [ext_resource type="Texture2D" uid="uid://c00gg4qbh0bo1" path="res://sprites/bg_forest.jpg" id="2_8bbcw"]
@@ -7,6 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://byuqwvjfgcaq1" path="res://sprites/rope.png" id="3_uxnxr"]
 [ext_resource type="Texture2D" uid="uid://dh2ywqj30uwxt" path="res://sprites/raindrop.png" id="4_uoj4x"]
 [ext_resource type="Script" uid="uid://dr333ycnr3vwa" path="res://scripts/rope.gd" id="5_5sgw5"]
+[ext_resource type="Script" uid="uid://b4ml5l6xpxq7b" path="res://scripts/game_states/game_state_machine.gd" id="8_fn83v"]
+[ext_resource type="Script" uid="uid://bbrf5105pbnee" path="res://scripts/game_states/state_playing.gd" id="9_422wk"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_h40w2"]
 particle_flag_align_y = true
@@ -91,3 +93,18 @@ position = Vector2(-433.52, -120.67)
 
 [node name="right_rope_attachment_point" type="Node2D" parent="tent/tent_sprite"]
 position = Vector2(426.816, -120.67)
+
+[node name="GameStateMachine" type="Node" parent="."]
+script = ExtResource("8_fn83v")
+metadata/_custom_type_script = "uid://b4ml5l6xpxq7b"
+
+[node name="States" type="Node" parent="GameStateMachine"]
+
+[node name="InitState" type="Node" parent="GameStateMachine/States"]
+
+[node name="PlayingState" type="Node" parent="GameStateMachine/States"]
+script = ExtResource("9_422wk")
+
+[node name="VictoryState" type="Node" parent="GameStateMachine/States"]
+
+[node name="DefeatState" type="Node" parent="GameStateMachine/States"]
