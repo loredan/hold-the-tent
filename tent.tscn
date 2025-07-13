@@ -1,4 +1,4 @@
-[gd_scene load_steps=28 format=3 uid="uid://qxfdoh3xp2f0"]
+[gd_scene load_steps=30 format=3 uid="uid://qxfdoh3xp2f0"]
 
 [ext_resource type="Script" uid="uid://c0qvfhww4p40j" path="res://scripts/game.gd" id="1_5sgw5"]
 [ext_resource type="Texture2D" uid="uid://c00gg4qbh0bo1" path="res://sprites/bg_forest.jpg" id="2_8bbcw"]
@@ -20,6 +20,8 @@
 [ext_resource type="Texture2D" uid="uid://mf67wifm51cu" path="res://sprites/L-Key.png" id="15_2bl5v"]
 [ext_resource type="AudioStream" uid="uid://b3sdf2medvod3" path="res://sounds/wind.ogg" id="19_72yk8"]
 [ext_resource type="Script" uid="uid://cd7b13cmkrreu" path="res://wind.gd" id="20_4awtm"]
+[ext_resource type="AudioStream" uid="uid://mympegopradt" path="res://sounds/rain.ogg" id="21_21qol"]
+[ext_resource type="Script" uid="uid://dunvaoa34abpm" path="res://rain.gd" id="22_2dejp"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_h40w2"]
 particle_flag_align_y = true
@@ -303,12 +305,18 @@ text = "Заново"
 
 [node name="Sounds" type="Node" parent="."]
 
-[node name="Wind" type="AudioStreamPlayer" parent="Sounds"]
+[node name="WindSound" type="AudioStreamPlayer" parent="Sounds"]
 stream = ExtResource("19_72yk8")
 autoplay = true
 parameters/looping = true
 script = ExtResource("20_4awtm")
 min_volume = 0.3
+
+[node name="RainSound" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("21_21qol")
+autoplay = true
+parameters/looping = true
+script = ExtResource("22_2dejp")
 
 [connection signal="left_let_go" from="Controls" to="UI/KeyboardPrompt/APrompt" method="_on_released"]
 [connection signal="left_pull" from="Controls" to="UI/KeyboardPrompt/APrompt" method="_on_pressed"]

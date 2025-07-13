@@ -7,4 +7,4 @@ extends Node2D
 func apply_wind(wind: float):
 	$rain.set_rain_angle(max_rain_angle * wind)
 	$Tent.wind_force = wind
-	$Sounds/Wind.wind_force = wind
+	$Sounds/WindSound.wind_force = wind
