@@ -85,6 +85,35 @@ offset_bottom = 540.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="Sounds" type="Node2D" parent="SubViewportContainer"]
+
+[node name="WindSound" type="AudioStreamPlayer" parent="SubViewportContainer/Sounds"]
+stream = ExtResource("19_72yk8")
+autoplay = true
+parameters/looping = true
+script = ExtResource("20_4awtm")
+min_volume = 0.3
+
+[node name="RainSound" type="AudioStreamPlayer" parent="SubViewportContainer/Sounds"]
+stream = ExtResource("21_21qol")
+autoplay = true
+parameters/looping = true
+script = ExtResource("22_2dejp")
+
+[node name="LeftRopeSound" type="AudioStreamPlayer2D" parent="SubViewportContainer/Sounds"]
+position = Vector2(208, 702)
+stream = ExtResource("23_2dejp")
+volume_db = 10.0
+
+[node name="RightRopeSound" type="AudioStreamPlayer2D" parent="SubViewportContainer/Sounds"]
+position = Vector2(1703, 705)
+stream = ExtResource("23_2dejp")
+volume_db = 10.0
+
+[node name="AudioListener2D" type="AudioListener2D" parent="SubViewportContainer/Sounds"]
+position = Vector2(960, 540)
+current = true
+
 [node name="SubViewport" type="SubViewport" parent="SubViewportContainer"]
 handle_input_locally = false
 size = Vector2i(1920, 1080)
@@ -119,7 +148,7 @@ texture = ExtResource("3_uxnxr")
 texture_mode = 1
 script = ExtResource("5_5sgw5")
 tent_atttachment_point = NodePath("../../Tent/tent_sprite/left_rope_attachment_point")
-audio = NodePath("../../Sounds/LeftRopeSound")
+audio = NodePath("../../../../Sounds/LeftRopeSound")
 pull_ramp_duration = 0.1
 
 [node name="right_rope" type="Line2D" parent="SubViewportContainer/SubViewport/Game/ropes" node_paths=PackedStringArray("tent_atttachment_point", "audio")]
@@ -131,7 +160,7 @@ texture = ExtResource("3_uxnxr")
 texture_mode = 1
 script = ExtResource("5_5sgw5")
 tent_atttachment_point = NodePath("../../Tent/tent_sprite/right_rope_attachment_point")
-audio = NodePath("../../Sounds/RightRopeSound")
+audio = NodePath("../../../../Sounds/RightRopeSound")
 pull_ramp_duration = 0.1
 
 [node name="Tent" type="Node2D" parent="SubViewportContainer/SubViewport/Game"]
@@ -336,31 +365,6 @@ layout_mode = 2
 size_flags_horizontal = 4
 theme = SubResource("Theme_q8rfr")
 text = "Заново"
-
-[node name="Sounds" type="Node2D" parent="SubViewportContainer/SubViewport/Game"]
-
-[node name="WindSound" type="AudioStreamPlayer" parent="SubViewportContainer/SubViewport/Game/Sounds"]
-stream = ExtResource("19_72yk8")
-autoplay = true
-parameters/looping = true
-script = ExtResource("20_4awtm")
-min_volume = 0.3
-
-[node name="RainSound" type="AudioStreamPlayer" parent="SubViewportContainer/SubViewport/Game/Sounds"]
-stream = ExtResource("21_21qol")
-autoplay = true
-parameters/looping = true
-script = ExtResource("22_2dejp")
-
-[node name="LeftRopeSound" type="AudioStreamPlayer2D" parent="SubViewportContainer/SubViewport/Game/Sounds"]
-position = Vector2(208, 702)
-stream = ExtResource("23_2dejp")
-volume_db = 10.0
-
-[node name="RightRopeSound" type="AudioStreamPlayer2D" parent="SubViewportContainer/SubViewport/Game/Sounds"]
-position = Vector2(1703, 705)
-stream = ExtResource("23_2dejp")
-volume_db = 10.0
 
 [connection signal="left_let_go" from="SubViewportContainer/SubViewport/Game/Controls" to="SubViewportContainer/SubViewport/Game/UI/KeyboardPrompt/LeftPrompt" method="_on_released"]
 [connection signal="left_pull" from="SubViewportContainer/SubViewport/Game/Controls" to="SubViewportContainer/SubViewport/Game/UI/KeyboardPrompt/LeftPrompt" method="_on_pressed"]
