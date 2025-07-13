@@ -1,4 +1,4 @@
-[gd_scene load_steps=30 format=3 uid="uid://qxfdoh3xp2f0"]
+[gd_scene load_steps=31 format=3 uid="uid://qxfdoh3xp2f0"]
 
 [ext_resource type="Script" uid="uid://c0qvfhww4p40j" path="res://scripts/game.gd" id="1_5sgw5"]
 [ext_resource type="Texture2D" uid="uid://c00gg4qbh0bo1" path="res://sprites/bg_forest.jpg" id="2_8bbcw"]
@@ -22,6 +22,7 @@
 [ext_resource type="Script" uid="uid://cd7b13cmkrreu" path="res://wind.gd" id="20_4awtm"]
 [ext_resource type="AudioStream" uid="uid://mympegopradt" path="res://sounds/rain.ogg" id="21_21qol"]
 [ext_resource type="Script" uid="uid://dunvaoa34abpm" path="res://rain.gd" id="22_2dejp"]
+[ext_resource type="AudioStream" uid="uid://oltb3ltmpkoo" path="res://sounds/rope.wav" id="23_2dejp"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_h40w2"]
 particle_flag_align_y = true
@@ -79,7 +80,7 @@ script = ExtResource("4_ahrrn")
 [node name="ropes" type="Node2D" parent="."]
 position = Vector2(-4, 194)
 
-[node name="left_rope" type="Line2D" parent="ropes" node_paths=PackedStringArray("tent_atttachment_point")]
+[node name="left_rope" type="Line2D" parent="ropes" node_paths=PackedStringArray("tent_atttachment_point", "audio")]
 modulate = Color(0.544974, 0.544974, 0.544974, 1)
 texture_repeat = 2
 position = Vector2(-6, 820)
@@ -89,9 +90,10 @@ texture = ExtResource("3_uxnxr")
 texture_mode = 1
 script = ExtResource("5_5sgw5")
 tent_atttachment_point = NodePath("../../Tent/tent_sprite/left_rope_attachment_point")
+audio = NodePath("../../Sounds/LeftRopeSound")
 pull_ramp_duration = 0.1
 
-[node name="right_rope" type="Line2D" parent="ropes" node_paths=PackedStringArray("tent_atttachment_point")]
+[node name="right_rope" type="Line2D" parent="ropes" node_paths=PackedStringArray("tent_atttachment_point", "audio")]
 modulate = Color(0.581033, 0.581033, 0.581033, 1)
 texture_repeat = 2
 position = Vector2(1952, 841)
@@ -100,6 +102,7 @@ texture = ExtResource("3_uxnxr")
 texture_mode = 1
 script = ExtResource("5_5sgw5")
 tent_atttachment_point = NodePath("../../Tent/tent_sprite/right_rope_attachment_point")
+audio = NodePath("../../Sounds/RightRopeSound")
 pull_ramp_duration = 0.1
 
 [node name="Tent" type="Node2D" parent="."]
@@ -303,7 +306,7 @@ size_flags_horizontal = 4
 theme = SubResource("Theme_q8rfr")
 text = "Заново"
 
-[node name="Sounds" type="Node" parent="."]
+[node name="Sounds" type="Node2D" parent="."]
 
 [node name="WindSound" type="AudioStreamPlayer" parent="Sounds"]
 stream = ExtResource("19_72yk8")
@@ -317,6 +320,16 @@ stream = ExtResource("21_21qol")
 autoplay = true
 parameters/looping = true
 script = ExtResource("22_2dejp")
+
+[node name="LeftRopeSound" type="AudioStreamPlayer2D" parent="Sounds"]
+position = Vector2(208, 702)
+stream = ExtResource("23_2dejp")
+volume_db = 10.0
+
+[node name="RightRopeSound" type="AudioStreamPlayer2D" parent="Sounds"]
+position = Vector2(1703, 705)
+stream = ExtResource("23_2dejp")
+volume_db = 10.0
 
 [connection signal="left_let_go" from="Controls" to="UI/KeyboardPrompt/APrompt" method="_on_released"]
 [connection signal="left_pull" from="Controls" to="UI/KeyboardPrompt/APrompt" method="_on_pressed"]
