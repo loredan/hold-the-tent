@@ -22,7 +22,7 @@ var right_pulling = false
 
 func _process(delta: float):
 	if (is_playing):
-		var amount = (wind_force * wind_effect + (rope_effect if right_pulling else 0) - (rope_effect if left_pulling else 0)) * delta
+		var amount = (wind_force * wind_effect + (rope_effect if right_pulling else 0.0) - (rope_effect if left_pulling else 0.0)) * delta
 		current_lean = clampf(current_lean + amount, -max_lean, max_lean)
 		update_lean()
 

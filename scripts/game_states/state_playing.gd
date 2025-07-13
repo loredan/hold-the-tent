@@ -50,6 +50,11 @@ func exit() -> void:
 	tent.is_playing = false
 	
 	wind_change_timer_running = false
+	if wind_tween:
+		wind_tween.kill()
+	wind_tween = get_tree().create_tween()
+	wind_tween.tween_property(self, "current_wind", 0, 3)
+	wind_tween.parallel().tween_method(owner.apply_wind, current_wind, 0, 3)
 	
 	game_timer.timeout.disconnect(_on_game_timer_finished)
 	progressBar.visible = false
@@ -65,13 +70,11 @@ func _wind_change_timer():
 	while wind_change_timer_running:
 		if wind_tween:
 			wind_tween.kill()
-		wind_tween = create_tween()
-		wind_tween.tween_method(
-			owner.apply_wind, 
-			current_wind, 
-			randf_range(-1, 1), 
-			randf_range(min_wind_ramp_time, max_wind_ramp_time)
-		)
+		var target_wind = randf_range(-1, 1)
+		var ramp_time = randf_range(min_wind_ramp_time, max_wind_ramp_time)
+		wind_tween = get_tree().create_tween()
+		wind_tween.tween_property(self, "current_wind", target_wind, ramp_time)
+		wind_tween.parallel().tween_method(owner.apply_wind, current_wind, target_wind, ramp_time)
 		await get_tree().create_timer(randf_range(min_wind_change_time, max_wind_change_time)).timeout
 
 func _on_left_pull():

@@ -11,7 +11,6 @@ func start():
 func stop():
 	var amount_tween = get_tree().create_tween()
 	amount_tween.tween_property(self, "amount_ratio", 0, 3).set_ease(Tween.EASE_IN_OUT)
-	amount_tween.parallel().tween_method(set_rain_angle, rain_angle, 0, 3).set_ease(Tween.EASE_IN_OUT)
 
 func set_rain_angle(angle: float):
 	rain_angle = angle

@@ -5,5 +5,6 @@ extends Node2D
 @export_range(0, 90, 1.0, "radians_as_degrees", "degrees") var max_rain_angle = PI / 6
 
 func apply_wind(wind: float):
-	$rain.process_material.direction = Vector3.UP.rotated(Vector3.FORWARD, max_rain_angle * wind)
+	$rain.set_rain_angle(max_rain_angle * wind)
 	$Tent.wind_force = wind
+	$Sounds/Wind.wind_force = wind
