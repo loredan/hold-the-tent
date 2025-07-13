@@ -18,6 +18,7 @@ var game_timer: SceneTreeTimer
 
 @onready var state_machine: GameStateMachine = owner.find_child("GameStateMachine")
 
+@onready var game: Game = owner.find_child("Game")
 @onready var controls: Controls = owner.find_child("Controls")
 @onready var tent: Tent = owner.find_child("Tent")
 
@@ -54,7 +55,7 @@ func exit() -> void:
 		wind_tween.kill()
 	wind_tween = get_tree().create_tween()
 	wind_tween.tween_property(self, "current_wind", 0, 3)
-	wind_tween.parallel().tween_method(owner.apply_wind, current_wind, 0, 3)
+	wind_tween.parallel().tween_method(game.apply_wind, current_wind, 0, 3)
 	
 	game_timer.timeout.disconnect(_on_game_timer_finished)
 	progressBar.visible = false
@@ -74,7 +75,7 @@ func _wind_change_timer():
 		var ramp_time = randf_range(min_wind_ramp_time, max_wind_ramp_time)
 		wind_tween = get_tree().create_tween()
 		wind_tween.tween_property(self, "current_wind", target_wind, ramp_time)
-		wind_tween.parallel().tween_method(owner.apply_wind, current_wind, target_wind, ramp_time)
+		wind_tween.parallel().tween_method(game.apply_wind, current_wind, target_wind, ramp_time)
 		await get_tree().create_timer(randf_range(min_wind_change_time, max_wind_change_time)).timeout
 
 func _on_left_pull():

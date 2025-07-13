@@ -61,15 +61,44 @@ font_size = 64
 [sub_resource type="Theme" id="Theme_q8rfr"]
 default_font_size = 48
 
-[node name="Game" type="Node2D"]
+[node name="ColorRect" type="ColorRect"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+color = Color(0, 0, 0, 1)
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -960.0
+offset_top = -540.0
+offset_right = 960.0
+offset_bottom = 540.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer"]
+handle_input_locally = false
+size = Vector2i(1920, 1080)
+render_target_update_mode = 4
+
+[node name="Game" type="Node2D" parent="SubViewportContainer/SubViewport"]
 script = ExtResource("1_5sgw5")
 max_rain_angle = 0.872665
 
-[node name="bg" type="Sprite2D" parent="."]
+[node name="bg" type="Sprite2D" parent="SubViewportContainer/SubViewport/Game"]
 position = Vector2(960, 540)
 texture = ExtResource("2_8bbcw")
 
-[node name="rain" type="GPUParticles2D" parent="."]
+[node name="rain" type="GPUParticles2D" parent="SubViewportContainer/SubViewport/Game"]
 position = Vector2(960, 540)
 amount = 500
 amount_ratio = 0.0
@@ -77,10 +106,10 @@ texture = ExtResource("4_uoj4x")
 process_material = SubResource("ParticleProcessMaterial_h40w2")
 script = ExtResource("4_ahrrn")
 
-[node name="ropes" type="Node2D" parent="."]
+[node name="ropes" type="Node2D" parent="SubViewportContainer/SubViewport/Game"]
 position = Vector2(-4, 194)
 
-[node name="left_rope" type="Line2D" parent="ropes" node_paths=PackedStringArray("tent_atttachment_point", "audio")]
+[node name="left_rope" type="Line2D" parent="SubViewportContainer/SubViewport/Game/ropes" node_paths=PackedStringArray("tent_atttachment_point", "audio")]
 modulate = Color(0.544974, 0.544974, 0.544974, 1)
 texture_repeat = 2
 position = Vector2(-6, 820)
@@ -93,7 +122,7 @@ tent_atttachment_point = NodePath("../../Tent/tent_sprite/left_rope_attachment_p
 audio = NodePath("../../Sounds/LeftRopeSound")
 pull_ramp_duration = 0.1
 
-[node name="right_rope" type="Line2D" parent="ropes" node_paths=PackedStringArray("tent_atttachment_point", "audio")]
+[node name="right_rope" type="Line2D" parent="SubViewportContainer/SubViewport/Game/ropes" node_paths=PackedStringArray("tent_atttachment_point", "audio")]
 modulate = Color(0.581033, 0.581033, 0.581033, 1)
 texture_repeat = 2
 position = Vector2(1952, 841)
@@ -105,7 +134,7 @@ tent_atttachment_point = NodePath("../../Tent/tent_sprite/right_rope_attachment_
 audio = NodePath("../../Sounds/RightRopeSound")
 pull_ramp_duration = 0.1
 
-[node name="Tent" type="Node2D" parent="."]
+[node name="Tent" type="Node2D" parent="SubViewportContainer/SubViewport/Game"]
 position = Vector2(960, 591.297)
 script = ExtResource("3_5sgw5")
 pivot_y = -0.814
@@ -115,64 +144,65 @@ rope_effect = 0.19
 collapse_duration = 0.3
 metadata/_custom_type_script = "uid://dv3u4mh5ebypf"
 
-[node name="tent_sprite" type="Sprite2D" parent="Tent"]
+[node name="tent_sprite" type="Sprite2D" parent="SubViewportContainer/SubViewport/Game/Tent"]
 modulate = Color(0.290196, 0.290196, 0.290196, 1)
 scale = Vector2(1.17992, 1.17992)
 texture = SubResource("CanvasTexture_8bbcw")
 
-[node name="tent_collider" type="LightOccluder2D" parent="Tent/tent_sprite"]
+[node name="tent_collider" type="LightOccluder2D" parent="SubViewportContainer/SubViewport/Game/Tent/tent_sprite"]
 scale = Vector2(1.11732, 1.11732)
 occluder = SubResource("OccluderPolygon2D_uoj4x")
 
-[node name="left_rope_attachment_point" type="Node2D" parent="Tent/tent_sprite"]
+[node name="left_rope_attachment_point" type="Node2D" parent="SubViewportContainer/SubViewport/Game/Tent/tent_sprite"]
 position = Vector2(-433.52, -120.67)
 
-[node name="right_rope_attachment_point" type="Node2D" parent="Tent/tent_sprite"]
+[node name="right_rope_attachment_point" type="Node2D" parent="SubViewportContainer/SubViewport/Game/Tent/tent_sprite"]
 position = Vector2(426.816, -120.67)
 
-[node name="GameStateMachine" type="Node" parent="."]
+[node name="GameStateMachine" type="Node" parent="SubViewportContainer/SubViewport/Game"]
 script = ExtResource("8_fn83v")
 metadata/_custom_type_script = "uid://b4ml5l6xpxq7b"
 
-[node name="States" type="Node" parent="GameStateMachine"]
+[node name="States" type="Node" parent="SubViewportContainer/SubViewport/Game/GameStateMachine"]
 
-[node name="InitState" type="Node" parent="GameStateMachine/States"]
+[node name="InitState" type="Node" parent="SubViewportContainer/SubViewport/Game/GameStateMachine/States"]
 script = ExtResource("9_vhsyh")
 
-[node name="PlayingState" type="Node" parent="GameStateMachine/States"]
+[node name="PlayingState" type="Node" parent="SubViewportContainer/SubViewport/Game/GameStateMachine/States"]
 script = ExtResource("9_422wk")
 
-[node name="VictoryState" type="Node" parent="GameStateMachine/States"]
+[node name="VictoryState" type="Node" parent="SubViewportContainer/SubViewport/Game/GameStateMachine/States"]
 script = ExtResource("11_2bl5v")
 
-[node name="DefeatState" type="Node" parent="GameStateMachine/States"]
+[node name="DefeatState" type="Node" parent="SubViewportContainer/SubViewport/Game/GameStateMachine/States"]
 script = ExtResource("10_aymq3")
 
-[node name="Controls" type="Node" parent="."]
+[node name="Controls" type="Node" parent="SubViewportContainer/SubViewport/Game"]
 script = ExtResource("10_422wk")
 metadata/_custom_type_script = "uid://bekkpoexk67ci"
 
-[node name="UI" type="Control" parent="."]
+[node name="UI" type="Control" parent="SubViewportContainer/SubViewport/Game"]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
+mouse_filter = 1
 
-[node name="ProgressBar" type="Control" parent="UI"]
+[node name="ProgressBar" type="Control" parent="SubViewportContainer/SubViewport/Game/UI"]
 visible = false
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("12_s7xkd")
 
-[node name="Background" type="ColorRect" parent="UI/ProgressBar"]
+[node name="Background" type="ColorRect" parent="SubViewportContainer/SubViewport/Game/UI/ProgressBar"]
 layout_mode = 1
 offset_left = 20.0
 offset_top = 20.0
 offset_right = 1900.0
 offset_bottom = 40.0
 
-[node name="Fill" type="ColorRect" parent="UI/ProgressBar"]
+[node name="Fill" type="ColorRect" parent="SubViewportContainer/SubViewport/Game/UI/ProgressBar"]
 layout_mode = 0
 offset_left = 20.0
 offset_top = 20.0
@@ -180,13 +210,14 @@ offset_right = 20.0
 offset_bottom = 40.0
 color = Color(0.99666, 0.503989, 0.253438, 1)
 
-[node name="KeyboardPrompt" type="Control" parent="UI"]
+[node name="KeyboardPrompt" type="Control" parent="SubViewportContainer/SubViewport/Game/UI"]
 visible = false
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+mouse_filter = 1
 
-[node name="APrompt" type="TextureRect" parent="UI/KeyboardPrompt"]
+[node name="LeftPrompt" type="TextureRect" parent="SubViewportContainer/SubViewport/Game/UI/KeyboardPrompt"]
 texture_filter = 1
 layout_mode = 0
 offset_left = 100.0
@@ -196,7 +227,7 @@ offset_bottom = 520.0
 texture = SubResource("AtlasTexture_ahrrn")
 script = ExtResource("14_vhsyh")
 
-[node name="LPrompt" type="TextureRect" parent="UI/KeyboardPrompt"]
+[node name="RightPrompt" type="TextureRect" parent="SubViewportContainer/SubViewport/Game/UI/KeyboardPrompt"]
 texture_filter = 1
 layout_mode = 0
 offset_left = 1620.0
@@ -206,7 +237,7 @@ offset_bottom = 520.0
 texture = SubResource("AtlasTexture_q8rfr")
 script = ExtResource("14_vhsyh")
 
-[node name="VictoryDialog" type="Control" parent="UI"]
+[node name="VictoryDialog" type="Control" parent="SubViewportContainer/SubViewport/Game/UI"]
 visible = false
 layout_mode = 1
 anchors_preset = 8
@@ -221,7 +252,7 @@ offset_bottom = 150.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="ColorRect" type="ColorRect" parent="UI/VictoryDialog"]
+[node name="ColorRect" type="ColorRect" parent="SubViewportContainer/SubViewport/Game/UI/VictoryDialog"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -230,7 +261,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.0295066, 0.0295066, 0.0295066, 1)
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/VictoryDialog"]
+[node name="VBoxContainer" type="VBoxContainer" parent="SubViewportContainer/SubViewport/Game/UI/VictoryDialog"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -239,24 +270,24 @@ grow_horizontal = 2
 grow_vertical = 2
 alignment = 1
 
-[node name="Label" type="Label" parent="UI/VictoryDialog/VBoxContainer"]
+[node name="Label" type="Label" parent="SubViewportContainer/SubViewport/Game/UI/VictoryDialog/VBoxContainer"]
 layout_mode = 2
 text = "Победа"
 label_settings = SubResource("LabelSettings_ahrrn")
 horizontal_alignment = 1
 
-[node name="Control" type="Control" parent="UI/VictoryDialog/VBoxContainer"]
+[node name="Control" type="Control" parent="SubViewportContainer/SubViewport/Game/UI/VictoryDialog/VBoxContainer"]
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 
-[node name="Button" type="Button" parent="UI/VictoryDialog/VBoxContainer"]
+[node name="Button" type="Button" parent="SubViewportContainer/SubViewport/Game/UI/VictoryDialog/VBoxContainer"]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 theme = SubResource("Theme_q8rfr")
 text = "Заново"
 
-[node name="DefeatDialog" type="Control" parent="UI"]
+[node name="DefeatDialog" type="Control" parent="SubViewportContainer/SubViewport/Game/UI"]
 visible = false
 layout_mode = 1
 anchors_preset = 8
@@ -271,7 +302,7 @@ offset_bottom = 150.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="ColorRect" type="ColorRect" parent="UI/DefeatDialog"]
+[node name="ColorRect" type="ColorRect" parent="SubViewportContainer/SubViewport/Game/UI/DefeatDialog"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -280,7 +311,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.0295066, 0.0295066, 0.0295066, 1)
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/DefeatDialog"]
+[node name="VBoxContainer" type="VBoxContainer" parent="SubViewportContainer/SubViewport/Game/UI/DefeatDialog"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -289,49 +320,49 @@ grow_horizontal = 2
 grow_vertical = 2
 alignment = 1
 
-[node name="Label" type="Label" parent="UI/DefeatDialog/VBoxContainer"]
+[node name="Label" type="Label" parent="SubViewportContainer/SubViewport/Game/UI/DefeatDialog/VBoxContainer"]
 layout_mode = 2
 text = "Поражение"
 label_settings = SubResource("LabelSettings_ahrrn")
 horizontal_alignment = 1
 
-[node name="Control" type="Control" parent="UI/DefeatDialog/VBoxContainer"]
+[node name="Control" type="Control" parent="SubViewportContainer/SubViewport/Game/UI/DefeatDialog/VBoxContainer"]
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 
-[node name="Button" type="Button" parent="UI/DefeatDialog/VBoxContainer"]
+[node name="Button" type="Button" parent="SubViewportContainer/SubViewport/Game/UI/DefeatDialog/VBoxContainer"]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 theme = SubResource("Theme_q8rfr")
 text = "Заново"
 
-[node name="Sounds" type="Node2D" parent="."]
+[node name="Sounds" type="Node2D" parent="SubViewportContainer/SubViewport/Game"]
 
-[node name="WindSound" type="AudioStreamPlayer" parent="Sounds"]
+[node name="WindSound" type="AudioStreamPlayer" parent="SubViewportContainer/SubViewport/Game/Sounds"]
 stream = ExtResource("19_72yk8")
 autoplay = true
 parameters/looping = true
 script = ExtResource("20_4awtm")
 min_volume = 0.3
 
-[node name="RainSound" type="AudioStreamPlayer" parent="Sounds"]
+[node name="RainSound" type="AudioStreamPlayer" parent="SubViewportContainer/SubViewport/Game/Sounds"]
 stream = ExtResource("21_21qol")
 autoplay = true
 parameters/looping = true
 script = ExtResource("22_2dejp")
 
-[node name="LeftRopeSound" type="AudioStreamPlayer2D" parent="Sounds"]
+[node name="LeftRopeSound" type="AudioStreamPlayer2D" parent="SubViewportContainer/SubViewport/Game/Sounds"]
 position = Vector2(208, 702)
 stream = ExtResource("23_2dejp")
 volume_db = 10.0
 
-[node name="RightRopeSound" type="AudioStreamPlayer2D" parent="Sounds"]
+[node name="RightRopeSound" type="AudioStreamPlayer2D" parent="SubViewportContainer/SubViewport/Game/Sounds"]
 position = Vector2(1703, 705)
 stream = ExtResource("23_2dejp")
 volume_db = 10.0
 
-[connection signal="left_let_go" from="Controls" to="UI/KeyboardPrompt/APrompt" method="_on_released"]
-[connection signal="left_pull" from="Controls" to="UI/KeyboardPrompt/APrompt" method="_on_pressed"]
-[connection signal="right_let_go" from="Controls" to="UI/KeyboardPrompt/LPrompt" method="_on_released"]
-[connection signal="right_pull" from="Controls" to="UI/KeyboardPrompt/LPrompt" method="_on_pressed"]
+[connection signal="left_let_go" from="SubViewportContainer/SubViewport/Game/Controls" to="SubViewportContainer/SubViewport/Game/UI/KeyboardPrompt/LeftPrompt" method="_on_released"]
+[connection signal="left_pull" from="SubViewportContainer/SubViewport/Game/Controls" to="SubViewportContainer/SubViewport/Game/UI/KeyboardPrompt/LeftPrompt" method="_on_pressed"]
+[connection signal="right_let_go" from="SubViewportContainer/SubViewport/Game/Controls" to="SubViewportContainer/SubViewport/Game/UI/KeyboardPrompt/RightPrompt" method="_on_released"]
+[connection signal="right_pull" from="SubViewportContainer/SubViewport/Game/Controls" to="SubViewportContainer/SubViewport/Game/UI/KeyboardPrompt/RightPrompt" method="_on_pressed"]
