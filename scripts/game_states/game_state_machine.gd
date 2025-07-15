@@ -4,7 +4,7 @@ extends Node
 enum { INIT, PLAYING, VICTORY, DEFEAT }
 var current_state: State
 
-@onready var states_map = {
+@onready var states_map: Dictionary = {
 	INIT: $States/InitState,
 	PLAYING: $States/PlayingState,
 	VICTORY: $States/VictoryState,

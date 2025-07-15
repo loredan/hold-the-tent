@@ -19,7 +19,7 @@ func _ready() -> void:
 		rope_points.append(Vector2.ZERO)
 	update_rope()
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	update_rope()
 
 func pull():

@@ -6,8 +6,8 @@ signal left_let_go
 signal right_pull
 signal right_let_go
 
-@onready var left_prompt: TextureRect = owner.find_child("LeftPrompt")
-@onready var right_prompt: TextureRect = owner.find_child("RightPrompt")
+@onready var left_prompt: AtlasAnimatedButton = owner.find_child("LeftPrompt")
+@onready var right_prompt: AtlasAnimatedButton = owner.find_child("RightPrompt")
 
 enum { KEYBOARD, TOUCH }
 var input_mode = KEYBOARD
@@ -19,11 +19,11 @@ func _ready() -> void:
 	input_mode = _detect_input_mode()
 	
 	if input_mode == KEYBOARD:
-		(left_prompt.texture as AtlasTexture).atlas = load("res://sprites/A-Key.png")
-		(right_prompt.texture as AtlasTexture).atlas = load("res://sprites/L-Key.png")
+		left_prompt.atlasTexture.atlas = load("res://sprites/A-Key.png")
+		right_prompt.atlasTexture.atlas = load("res://sprites/L-Key.png")
 	else:
-		(left_prompt.texture as AtlasTexture).atlas = load("res://sprites/Blank-Sm-Key.png")
-		(right_prompt.texture as AtlasTexture).atlas = load("res://sprites/Blank-Sm-Key.png")
+		left_prompt.atlasTexture.atlas = load("res://sprites/Blank-Sm-Key.png")
+		right_prompt.atlasTexture.atlas = load("res://sprites/Blank-Sm-Key.png")
 
 func _detect_input_mode() -> int:
 	if DisplayServer.is_touchscreen_available():

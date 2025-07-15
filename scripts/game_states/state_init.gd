@@ -1,15 +1,15 @@
 extends State
 
-@onready var state_machine: GameStateMachine = owner.find_child("GameStateMachine")
+@export var state_machine: GameStateMachine
 
-@onready var keyboard_prompt: Control = owner.find_child("KeyboardPrompt")
+@export var keyboard_prompt: Control
 
-@onready var controls: Controls = owner.find_child("Controls")
+@export var controls: Controls
 
-@onready var rain: Rain = owner.find_child("rain")
+@export var rain: Rain
 
-@onready var left_rope: Rope = owner.find_child("left_rope")
-@onready var right_rope: Rope = owner.find_child("right_rope")
+@export var left_rope: Rope
+@export var right_rope: Rope
 
 var left_ready: bool
 var right_ready: bool

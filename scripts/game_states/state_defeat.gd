@@ -1,13 +1,13 @@
 extends State
 
-@onready var state_machine: GameStateMachine = owner.find_child("GameStateMachine")
+@export var state_machine: GameStateMachine
 
-@onready var defeat_dialog: Control = owner.find_child("DefeatDialog")
+@export var defeat_dialog: Control
 @onready var reset_button: Button = defeat_dialog.find_child("Button")
 
-@onready var tent: Tent = owner.find_child("Tent")
-@onready var left_rope: Rope = owner.find_child("left_rope")
-@onready var right_rope: Rope = owner.find_child("right_rope")
+@export var tent: Tent
+@export var left_rope: Rope
+@export var right_rope: Rope
 
 func enter():
 	defeat_dialog.visible = true

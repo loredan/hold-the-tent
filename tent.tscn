@@ -1,6 +1,6 @@
-[gd_scene load_steps=31 format=3 uid="uid://qxfdoh3xp2f0"]
+[gd_scene load_steps=29 format=3 uid="uid://qxfdoh3xp2f0"]
 
-[ext_resource type="Script" uid="uid://c0qvfhww4p40j" path="res://scripts/game.gd" id="1_5sgw5"]
+[ext_resource type="Script" uid="uid://d0f2k8kwqm36x" path="res://scripts/limited_volume_audio_player.gd" id="2_4awtm"]
 [ext_resource type="Texture2D" uid="uid://c00gg4qbh0bo1" path="res://sprites/bg_forest.jpg" id="2_8bbcw"]
 [ext_resource type="Texture2D" uid="uid://bq6di2pm1w7v7" path="res://sprites/tent.png" id="2_uoj4x"]
 [ext_resource type="Script" uid="uid://dv3u4mh5ebypf" path="res://scripts/tent.gd" id="3_5sgw5"]
@@ -11,17 +11,15 @@
 [ext_resource type="Script" uid="uid://b4ml5l6xpxq7b" path="res://scripts/game_states/game_state_machine.gd" id="8_fn83v"]
 [ext_resource type="Script" uid="uid://bbrf5105pbnee" path="res://scripts/game_states/state_playing.gd" id="9_422wk"]
 [ext_resource type="Script" uid="uid://bwta24ycpjt37" path="res://scripts/game_states/state_init.gd" id="9_vhsyh"]
-[ext_resource type="Script" uid="uid://bekkpoexk67ci" path="res://controls.gd" id="10_422wk"]
 [ext_resource type="Script" uid="uid://cujb2n7xjrldc" path="res://scripts/game_states/state_defeat.gd" id="10_aymq3"]
 [ext_resource type="Script" uid="uid://cpsi56tidiocl" path="res://scripts/game_states/state_victory.gd" id="11_2bl5v"]
 [ext_resource type="Script" uid="uid://0qtvlklgdfcn" path="res://scripts/progress_bar.gd" id="12_s7xkd"]
 [ext_resource type="Texture2D" uid="uid://b0yv6hdirv1je" path="res://sprites/A-Key.png" id="13_h63pv"]
-[ext_resource type="Script" uid="uid://kfoxyskkdxkl" path="res://atlas_animated_button.gd" id="14_vhsyh"]
 [ext_resource type="Texture2D" uid="uid://mf67wifm51cu" path="res://sprites/L-Key.png" id="15_2bl5v"]
+[ext_resource type="Script" uid="uid://bekkpoexk67ci" path="res://scripts/controls.gd" id="17_4awtm"]
 [ext_resource type="AudioStream" uid="uid://b3sdf2medvod3" path="res://sounds/wind.ogg" id="19_72yk8"]
-[ext_resource type="Script" uid="uid://cd7b13cmkrreu" path="res://wind.gd" id="20_4awtm"]
+[ext_resource type="Script" uid="uid://kfoxyskkdxkl" path="res://scripts/atlas_animated_button.gd" id="20_4awtm"]
 [ext_resource type="AudioStream" uid="uid://mympegopradt" path="res://sounds/rain.ogg" id="21_21qol"]
-[ext_resource type="Script" uid="uid://dunvaoa34abpm" path="res://rain.gd" id="22_2dejp"]
 [ext_resource type="AudioStream" uid="uid://oltb3ltmpkoo" path="res://sounds/rope.wav" id="23_2dejp"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_h40w2"]
@@ -91,14 +89,15 @@ grow_vertical = 2
 stream = ExtResource("19_72yk8")
 autoplay = true
 parameters/looping = true
-script = ExtResource("20_4awtm")
-min_volume = 0.3
+script = ExtResource("2_4awtm")
+metadata/_custom_type_script = "uid://d0f2k8kwqm36x"
 
 [node name="RainSound" type="AudioStreamPlayer" parent="SubViewportContainer/Sounds"]
 stream = ExtResource("21_21qol")
 autoplay = true
 parameters/looping = true
-script = ExtResource("22_2dejp")
+script = ExtResource("2_4awtm")
+metadata/_custom_type_script = "uid://d0f2k8kwqm36x"
 
 [node name="LeftRopeSound" type="AudioStreamPlayer2D" parent="SubViewportContainer/Sounds"]
 position = Vector2(208, 702)
@@ -120,20 +119,19 @@ size = Vector2i(1920, 1080)
 render_target_update_mode = 4
 
 [node name="Game" type="Node2D" parent="SubViewportContainer/SubViewport"]
-script = ExtResource("1_5sgw5")
-max_rain_angle = 0.872665
 
 [node name="bg" type="Sprite2D" parent="SubViewportContainer/SubViewport/Game"]
 position = Vector2(960, 540)
 texture = ExtResource("2_8bbcw")
 
-[node name="rain" type="GPUParticles2D" parent="SubViewportContainer/SubViewport/Game"]
+[node name="rain" type="GPUParticles2D" parent="SubViewportContainer/SubViewport/Game" node_paths=PackedStringArray("rain_sound")]
 position = Vector2(960, 540)
 amount = 500
 amount_ratio = 0.0
 texture = ExtResource("4_uoj4x")
 process_material = SubResource("ParticleProcessMaterial_h40w2")
 script = ExtResource("4_ahrrn")
+rain_sound = NodePath("../../../Sounds/RainSound")
 
 [node name="ropes" type="Node2D" parent="SubViewportContainer/SubViewport/Game"]
 position = Vector2(-4, 194)
@@ -194,20 +192,45 @@ metadata/_custom_type_script = "uid://b4ml5l6xpxq7b"
 
 [node name="States" type="Node" parent="SubViewportContainer/SubViewport/Game/GameStateMachine"]
 
-[node name="InitState" type="Node" parent="SubViewportContainer/SubViewport/Game/GameStateMachine/States"]
+[node name="InitState" type="Node" parent="SubViewportContainer/SubViewport/Game/GameStateMachine/States" node_paths=PackedStringArray("state_machine", "keyboard_prompt", "controls", "rain", "left_rope", "right_rope")]
 script = ExtResource("9_vhsyh")
+state_machine = NodePath("../..")
+keyboard_prompt = NodePath("../../../UI/KeyboardPrompt")
+controls = NodePath("../../../Controls")
+rain = NodePath("../../../rain")
+left_rope = NodePath("../../../ropes/left_rope")
+right_rope = NodePath("../../../ropes/right_rope")
 
-[node name="PlayingState" type="Node" parent="SubViewportContainer/SubViewport/Game/GameStateMachine/States"]
+[node name="PlayingState" type="Node" parent="SubViewportContainer/SubViewport/Game/GameStateMachine/States" node_paths=PackedStringArray("state_machine", "controls", "tent", "rain", "wind_sound", "left_rope", "right_rope", "progressBar")]
 script = ExtResource("9_422wk")
+state_machine = NodePath("../..")
+controls = NodePath("../../../Controls")
+tent = NodePath("../../../Tent")
+rain = NodePath("../../../rain")
+wind_sound = NodePath("../../../../../Sounds/WindSound")
+left_rope = NodePath("../../../ropes/left_rope")
+right_rope = NodePath("../../../ropes/right_rope")
+progressBar = NodePath("../../../UI/ProgressBar")
 
-[node name="VictoryState" type="Node" parent="SubViewportContainer/SubViewport/Game/GameStateMachine/States"]
+[node name="VictoryState" type="Node" parent="SubViewportContainer/SubViewport/Game/GameStateMachine/States" node_paths=PackedStringArray("state_machine", "victory_dialog", "rain", "tent", "left_rope", "right_rope")]
 script = ExtResource("11_2bl5v")
+state_machine = NodePath("../..")
+victory_dialog = NodePath("../../../UI/VictoryDialog")
+rain = NodePath("../../../rain")
+tent = NodePath("../../../Tent")
+left_rope = NodePath("../../../ropes/left_rope")
+right_rope = NodePath("../../../ropes/right_rope")
 
-[node name="DefeatState" type="Node" parent="SubViewportContainer/SubViewport/Game/GameStateMachine/States"]
+[node name="DefeatState" type="Node" parent="SubViewportContainer/SubViewport/Game/GameStateMachine/States" node_paths=PackedStringArray("state_machine", "defeat_dialog", "tent", "left_rope", "right_rope")]
 script = ExtResource("10_aymq3")
+state_machine = NodePath("../..")
+defeat_dialog = NodePath("../../../UI/DefeatDialog")
+tent = NodePath("../../../Tent")
+left_rope = NodePath("../../../ropes/left_rope")
+right_rope = NodePath("../../../ropes/right_rope")
 
 [node name="Controls" type="Node" parent="SubViewportContainer/SubViewport/Game"]
-script = ExtResource("10_422wk")
+script = ExtResource("17_4awtm")
 metadata/_custom_type_script = "uid://bekkpoexk67ci"
 
 [node name="UI" type="Control" parent="SubViewportContainer/SubViewport/Game"]
@@ -254,7 +277,8 @@ offset_top = 320.0
 offset_right = 300.0
 offset_bottom = 520.0
 texture = SubResource("AtlasTexture_ahrrn")
-script = ExtResource("14_vhsyh")
+script = ExtResource("20_4awtm")
+metadata/_custom_type_script = "uid://kfoxyskkdxkl"
 
 [node name="RightPrompt" type="TextureRect" parent="SubViewportContainer/SubViewport/Game/UI/KeyboardPrompt"]
 texture_filter = 1
@@ -264,7 +288,8 @@ offset_top = 320.0
 offset_right = 1820.0
 offset_bottom = 520.0
 texture = SubResource("AtlasTexture_q8rfr")
-script = ExtResource("14_vhsyh")
+script = ExtResource("20_4awtm")
+metadata/_custom_type_script = "uid://kfoxyskkdxkl"
 
 [node name="VictoryDialog" type="Control" parent="SubViewportContainer/SubViewport/Game/UI"]
 visible = false
