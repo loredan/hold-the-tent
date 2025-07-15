@@ -2,16 +2,15 @@ class_name Rain
 extends GPUParticles2D
 
 @export var rain_sound: LimitedVolumeAudioPlayer
-@export_range(0.0, 1.0, 0.05) var min_volume: float = 0
-@export_range(0.0, 1.0, 0.05) var max_volume: float = 1.0
 @export_range(0, 90, 1.0, "radians_as_degrees", "degrees") var max_rain_angle = PI / 6
 
+var max_rain: float = 1
 var rain_angle: float = 0
 
 func start():
 	set_rain_angle(0)
 	var amount_tween: Tween = get_tree().create_tween()
-	amount_tween.tween_method(_set_rain_amount, amount_ratio, 1, 3).set_ease(Tween.EASE_IN_OUT)
+	amount_tween.tween_method(_set_rain_amount, amount_ratio, max_rain, 3).set_ease(Tween.EASE_IN_OUT)
 
 func stop():
 	var amount_tween: Tween = get_tree().create_tween()

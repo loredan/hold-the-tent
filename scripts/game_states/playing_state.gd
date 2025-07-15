@@ -1,3 +1,4 @@
+class_name PlayingState
 extends State
 
 @export_group("Refs")
@@ -11,33 +12,22 @@ extends State
 @export var left_rope: Rope
 @export var right_rope: Rope
 
-@export var progressBar: GameProgressBar
-
 @export_group("Wind")
 @export_range(1, 20, 0.5, "suffix:с") var min_wind_change_time = 2.0
 @export_range(1, 20, 0.5, "suffix:с") var max_wind_change_time = 10.0
 @export_range(1, 20, 0.5, "suffix:c") var min_wind_ramp_time = 1.0
 @export_range(1, 20, 0.5, "suffix:c") var max_wind_ramp_time = 5.0
-
-@export_group("")
-@export var game_time = 30
+var max_wind = 0.3
 
 var current_wind = 0.0
 var wind_tween: Tween
 
 var wind_change_timer_running = false
 
-var game_timer: SceneTreeTimer
-
 func enter() -> void:
 	tent.is_playing = true
 	
 	_wind_change_timer()
-	
-	game_timer = get_tree().create_timer(game_time)
-	game_timer.timeout.connect(_on_game_timer_finished)
-	progressBar.update_progress(0)
-	progressBar.visible = true
 	
 	controls.left_pull.connect(_on_left_pull)
 	controls.left_let_go.connect(_on_left_let_go)
@@ -45,7 +35,6 @@ func enter() -> void:
 	controls.right_let_go.connect(_on_right_let_go)
 	
 func update(_delta: float):
-	progressBar.update_progress((game_time - game_timer.time_left) / game_time)
 	if (abs(tent.current_lean) == tent.max_lean):
 		state_machine.change_state(state_machine.DEFEAT)
 
@@ -57,9 +46,6 @@ func exit() -> void:
 		wind_tween.kill()
 	wind_tween = get_tree().create_tween()
 	wind_tween.tween_method(apply_wind, current_wind, 0, 3)
-	
-	game_timer.timeout.disconnect(_on_game_timer_finished)
-	progressBar.visible = false
 	
 	controls.left_pull.disconnect(_on_left_pull)
 	controls.left_let_go.disconnect(_on_left_let_go)
@@ -78,7 +64,7 @@ func _wind_change_timer():
 	while wind_change_timer_running:
 		if wind_tween:
 			wind_tween.kill()
-		var target_wind = randf_range(-1, 1)
+		var target_wind = randf_range(-max_wind, max_wind)
 		var ramp_time = randf_range(min_wind_ramp_time, max_wind_ramp_time)
 		wind_tween = get_tree().create_tween()
 		wind_tween.tween_method(apply_wind, current_wind, target_wind, ramp_time)

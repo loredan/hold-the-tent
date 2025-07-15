@@ -1,12 +1,12 @@
 class_name GameStateMachine
 extends Node
 
-enum { INIT, PLAYING, VICTORY, DEFEAT }
+enum { INIT, PLAYING_TIMED, VICTORY, DEFEAT }
 var current_state: State
 
 @onready var states_map: Dictionary = {
 	INIT: $States/InitState,
-	PLAYING: $States/PlayingState,
+	PLAYING_TIMED: $States/PlayingTimedState,
 	VICTORY: $States/VictoryState,
 	DEFEAT: $States/DefeatState
 }

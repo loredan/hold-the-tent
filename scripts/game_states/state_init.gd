@@ -28,7 +28,7 @@ func enter():
 
 func update(delta: float):
 	if (left_ready && right_ready):
-		state_machine.change_state(state_machine.PLAYING)
+		state_machine.change_state(state_machine.PLAYING_TIMED)
 
 func exit():
 	keyboard_prompt.visible = false
