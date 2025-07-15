@@ -5,23 +5,23 @@
 
 [sub_resource type="Resource" id="Resource_dtcjf"]
 script = ExtResource("1_dtcjf")
-name = ""
-max_wind = 0.33
-max_rain = 0.33
+name = "Лёгкий"
+max_wind = 0.5
+max_rain = 0.5
 game_time = 30
 metadata/_custom_type_script = "uid://1kjlrnhhbr4a"
 
 [sub_resource type="Resource" id="Resource_dknxv"]
 script = ExtResource("1_dtcjf")
-name = ""
-max_wind = 0.66
-max_rain = 0.66
+name = "Средний"
+max_wind = 0.75
+max_rain = 0.75
 game_time = 60
 metadata/_custom_type_script = "uid://1kjlrnhhbr4a"
 
 [sub_resource type="Resource" id="Resource_cedpf"]
 script = ExtResource("1_dtcjf")
-name = ""
+name = "Сложный"
 max_wind = 1.0
 max_rain = 1.0
 game_time = 90

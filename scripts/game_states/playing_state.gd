@@ -17,6 +17,7 @@ extends State
 @export_range(1, 20, 0.5, "suffix:с") var max_wind_change_time = 10.0
 @export_range(1, 20, 0.5, "suffix:c") var min_wind_ramp_time = 1.0
 @export_range(1, 20, 0.5, "suffix:c") var max_wind_ramp_time = 5.0
+@export var high_wind_change_time_multiplier: float = 0.5
 var max_wind = 0.3
 
 var current_wind = 0.0
@@ -68,7 +69,10 @@ func _wind_change_timer():
 		var ramp_time = randf_range(min_wind_ramp_time, max_wind_ramp_time)
 		wind_tween = get_tree().create_tween()
 		wind_tween.tween_method(apply_wind, current_wind, target_wind, ramp_time)
-		await get_tree().create_timer(randf_range(min_wind_change_time, max_wind_change_time)).timeout
+		await get_tree().create_timer(randf_range(
+			min_wind_change_time * ((high_wind_change_time_multiplier - 1) * target_wind + 1), 
+			max_wind_change_time * ((high_wind_change_time_multiplier - 1) * target_wind + 1)
+		)).timeout
 
 func _on_left_pull():
 	tent.left_pulling = true

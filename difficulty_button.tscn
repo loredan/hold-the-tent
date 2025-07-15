@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://cpedf2cjfppyx"]
+
+[ext_resource type="Script" uid="uid://dust3v2ofh1qw" path="res://difficulty_button.gd" id="1_5kh7k"]
+
+[sub_resource type="Theme" id="Theme_guobu"]
+default_font_size = 50
+
+[node name="Button" type="Button"]
+offset_right = 226.0
+offset_bottom = 77.0
+theme = SubResource("Theme_guobu")
+text = "Difficulty"
+script = ExtResource("1_5kh7k")
+metadata/_custom_type_script = "uid://dust3v2ofh1qw"
