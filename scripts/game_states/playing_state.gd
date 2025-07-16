@@ -70,6 +70,7 @@ func _wind_change_timer():
 		wind_tween = get_tree().create_tween()
 		wind_tween.tween_method(apply_wind, current_wind, target_wind, ramp_time)
 		await get_tree().create_timer(randf_range(
+			#Уменьшить интервал смены ветра линейно до high_wind_change_time_multiplier раз при самом сильном ветре
 			min_wind_change_time * ((high_wind_change_time_multiplier - 1) * target_wind + 1), 
 			max_wind_change_time * ((high_wind_change_time_multiplier - 1) * target_wind + 1)
 		)).timeout

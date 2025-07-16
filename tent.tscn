@@ -38,6 +38,7 @@ spread = 10.0
 initial_velocity_min = 1800.0
 initial_velocity_max = 2000.0
 gravity = Vector3(0, 98, 0)
+scale_min = 0.7
 collision_mode = 1
 collision_friction = 0.15
 collision_bounce = 0.0
@@ -48,7 +49,7 @@ sub_emitter_amount_at_collision = 10
 diffuse_texture = ExtResource("2_uoj4x")
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_uoj4x"]
-polygon = PackedVector2Array(-427, 343, -391, 321, -391, -110, -283, -141, -144, -216, 3, -333, 155, -218, 271, -154, 395, -112, 389, 123, 395, 321, 427, 340)
+polygon = PackedVector2Array(-427, 343, -391, 321, -391.399, -104.902, -276.103, -144.345, -141.086, -214.129, 3.03412, -328.667, 151.705, -217.163, 270.793, -151.93, 395.192, -106.419, 389, 123, 395, 321, 427, 340)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ahrrn"]
 atlas = ExtResource("13_h63pv")
@@ -147,7 +148,7 @@ max_rain_angle = 1.0472
 position = Vector2(-4, 194)
 
 [node name="left_rope" type="Line2D" parent="SubViewportContainer/SubViewport/Game/ropes" node_paths=PackedStringArray("tent_atttachment_point", "audio")]
-modulate = Color(0.544974, 0.544974, 0.544974, 1)
+modulate = Color(0.775063, 0.775063, 0.775063, 1)
 texture_repeat = 2
 position = Vector2(-6, 820)
 points = PackedVector2Array(1, -5, 213, -93, 539, -217, 770, -328, 946, -433)
@@ -160,7 +161,7 @@ audio = NodePath("../../../../Sounds/LeftRopeSound")
 pull_ramp_duration = 0.1
 
 [node name="right_rope" type="Line2D" parent="SubViewportContainer/SubViewport/Game/ropes" node_paths=PackedStringArray("tent_atttachment_point", "audio")]
-modulate = Color(0.581033, 0.581033, 0.581033, 1)
+modulate = Color(0.775063, 0.775063, 0.775063, 1)
 texture_repeat = 2
 position = Vector2(1952, 841)
 width = 20.0
@@ -182,7 +183,7 @@ collapse_duration = 0.3
 metadata/_custom_type_script = "uid://dv3u4mh5ebypf"
 
 [node name="tent_sprite" type="Sprite2D" parent="SubViewportContainer/SubViewport/Game/Tent"]
-modulate = Color(0.290196, 0.290196, 0.290196, 1)
+modulate = Color(0.41598, 0.41598, 0.41598, 1)
 scale = Vector2(1.17992, 1.17992)
 texture = SubResource("CanvasTexture_8bbcw")
 
