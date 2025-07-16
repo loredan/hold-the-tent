@@ -1,5 +1,5 @@
 class_name DifficultyButton
-extends Button
+extends CheckBox
 
 var difficulty_index: int
 

@@ -1,14 +1,13 @@
 [gd_scene load_steps=3 format=3 uid="uid://cpedf2cjfppyx"]
 
-[ext_resource type="Script" uid="uid://dust3v2ofh1qw" path="res://difficulty_button.gd" id="1_5kh7k"]
+[ext_resource type="Theme" uid="uid://dkb8ipurj0l8i" path="res://themes/settings_button.tres" id="1_5kh7k"]
+[ext_resource type="Script" uid="uid://dust3v2ofh1qw" path="res://difficulty_button.gd" id="2_pn5he"]
 
-[sub_resource type="Theme" id="Theme_guobu"]
-default_font_size = 50
-
-[node name="Button" type="Button"]
-offset_right = 226.0
-offset_bottom = 77.0
-theme = SubResource("Theme_guobu")
+[node name="Button" type="CheckBox"]
+offset_right = 273.0
+offset_bottom = 75.0
+theme = ExtResource("1_5kh7k")
 text = "Difficulty"
-script = ExtResource("1_5kh7k")
+alignment = 1
+script = ExtResource("2_pn5he")
 metadata/_custom_type_script = "uid://dust3v2ofh1qw"

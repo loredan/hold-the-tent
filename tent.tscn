@@ -1,4 +1,4 @@
-[gd_scene load_steps=35 format=3 uid="uid://qxfdoh3xp2f0"]
+[gd_scene load_steps=36 format=3 uid="uid://qxfdoh3xp2f0"]
 
 [ext_resource type="Script" uid="uid://d0f2k8kwqm36x" path="res://scripts/limited_volume_audio_player.gd" id="2_4awtm"]
 [ext_resource type="Texture2D" uid="uid://c00gg4qbh0bo1" path="res://sprites/bg_forest.jpg" id="2_8bbcw"]
@@ -26,6 +26,7 @@
 [ext_resource type="AudioStream" uid="uid://oltb3ltmpkoo" path="res://sounds/rope.wav" id="23_2dejp"]
 [ext_resource type="PackedScene" uid="uid://cpedf2cjfppyx" path="res://difficulty_button.tscn" id="23_i7uhb"]
 [ext_resource type="Resource" uid="uid://bhxcxfll8inck" path="res://difficulty_settings.tres" id="23_khpj5"]
+[ext_resource type="Texture2D" uid="uid://ct0p7fsnu54sc" path="res://sprites/arrow_back_256dp_DFDFDF.png" id="25_dat3q"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_h40w2"]
 particle_flag_align_y = true
@@ -478,12 +479,21 @@ layout_mode = 2
 size_flags_vertical = 4
 
 [node name="Buttons" type="VBoxContainer" parent="SubViewportContainer/SubViewport/Game/UI/SettingsUI/Background/Layout"]
-custom_minimum_size = Vector2(400, 0)
+custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_constants/separation = 8
 
 [node name="Button" parent="SubViewportContainer/SubViewport/Game/UI/SettingsUI/Background/Layout/Buttons" instance=ExtResource("23_i7uhb")]
 layout_mode = 2
+
+[node name="BackButton" type="Button" parent="SubViewportContainer/SubViewport/Game/UI/SettingsUI"]
+offset_left = 32.0
+offset_top = 32.0
+offset_right = 296.0
+offset_bottom = 296.0
+scale = Vector2(0.5, 0.5)
+icon = ExtResource("25_dat3q")
 
 [node name="DififcultyManager" type="Node" parent="SubViewportContainer/SubViewport/Game" node_paths=PackedStringArray("playing_timed_state", "rain")]
 script = ExtResource("22_2dejp")
