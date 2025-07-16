@@ -1,0 +1,23 @@
+# LANGUAGE translation for Hold The Tent for the following files:
+# res://scripts/game_states/defeat_endless_state.gd
+#
+# Automatically generated, 2025.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Hold The Tent\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: scripts/game_states/defeat_endless_state.gd
+msgid "Тент простоял %d секунду"
+msgid_plural "Тент простоял %d секунд"
+msgstr[0] "Тент простоял %d секунду"
+msgstr[1] "Тент простоял %d секунды"
+msgstr[2] "Тент простоял %d секунд"

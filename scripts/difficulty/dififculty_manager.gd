@@ -8,9 +8,13 @@ extends Node
 @export var rain: Rain
 
 var selected_difficulty: int
+var endless_mode: bool = false
 
 func _ready() -> void:
 	apply_difficulty(0)
+	
+func get_selected_difficulty_level() -> DifficultyLevel:
+	return difficulty_settings.difficulty_levels[selected_difficulty]
 
 func apply_difficulty(index: int):
 	selected_difficulty = index

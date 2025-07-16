@@ -12,6 +12,8 @@ extends State
 @export var left_rope: Rope
 @export var right_rope: Rope
 
+@export var difficulty_manager: DififcultyManager
+
 @export_group("Wind")
 @export_range(1, 20, 0.5, "suffix:с") var min_wind_change_time = 2.0
 @export_range(1, 20, 0.5, "suffix:с") var max_wind_change_time = 10.0
@@ -27,6 +29,10 @@ var wind_change_timer_running = false
 
 func enter() -> void:
 	tent.is_playing = true
+
+	var difficulty_level: DifficultyLevel = difficulty_manager.get_selected_difficulty_level()
+	max_wind = difficulty_level.max_wind
+	rain.max_rain = difficulty_level.max_rain
 	
 	_wind_change_timer()
 	
@@ -37,7 +43,7 @@ func enter() -> void:
 	
 func update(_delta: float):
 	if (abs(tent.current_lean) == tent.max_lean):
-		state_machine.change_state(state_machine.DEFEAT)
+		_defeat()
 
 func exit() -> void:
 	tent.is_playing = false
@@ -74,6 +80,9 @@ func _wind_change_timer():
 			min_wind_change_time * ((high_wind_change_time_multiplier - 1) * target_wind + 1), 
 			max_wind_change_time * ((high_wind_change_time_multiplier - 1) * target_wind + 1)
 		)).timeout
+		
+func _defeat():
+	pass
 
 func _on_left_pull():
 	tent.left_pulling = true
