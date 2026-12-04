@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="DifficultySettings" load_steps=6 format=3 uid="uid://bhxcxfll8inck"]
+[gd_resource type="Resource" script_class="DifficultySettings" format=3 uid="uid://bhxcxfll8inck"]
 
 [ext_resource type="Script" uid="uid://1kjlrnhhbr4a" path="res://scripts/difficulty/difficulty_level.gd" id="1_dtcjf"]
 [ext_resource type="Script" uid="uid://buimjqfjdoexy" path="res://scripts/difficulty/difficulty_settings.gd" id="1_rbae8"]

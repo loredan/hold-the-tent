@@ -63,7 +63,7 @@ func apply_wind(wind: float):
 	current_wind = wind
 	rain.set_rain_angle(rain.max_rain_angle * wind)
 	tent.wind_force = wind
-	wind_sound.set_volume(wind)
+	wind_sound.set_volume(abs(wind))
 
 func _wind_change_timer():
 	wind_change_timer_running = true
